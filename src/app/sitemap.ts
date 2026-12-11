@@ -29,6 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/tools/am-i-screwed`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/small-claims-wizard`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/tools/timeline-builder`, changeFrequency: "weekly", priority: 0.7 },
+    // Flagship: demand-letter hub + defendant wedge + per-state pages (real data)
+    { url: `${base}/demand-letter`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/respond-to-demand-letter`, changeFrequency: "weekly", priority: 0.9 },
+    ...STATES.map((s) => ({
+      url: `${base}/demand-letter/${s.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     // Tools (78 pages)
     { url: `${base}/tools/affidavit-generator`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/tools/ai-dispute-chatbot`, changeFrequency: "monthly", priority: 0.7 },

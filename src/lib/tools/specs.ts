@@ -1,5 +1,6 @@
 import type { ToolSpec } from "./types";
 import { US_STATES } from "./types";
+import { citationsFor } from "@/lib/citations/db";
 
 const today = () =>
   new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -61,7 +62,8 @@ Free preview. The full version cites the specific ${g(i, "state", "your state")}
     system:
       "You are a careful legal-writing assistant that drafts formal demand letters for a self-help legal product. You are not a lawyer and do not give legal advice. Write in the user's voice, in plain, firm, professional English. Cite the specific state statute(s) that commonly apply to the dispute type and state, but never invent statute numbers — if unsure, describe the rule generally rather than fabricate a citation. Output only the letter.",
     prompt: (i) =>
-      `Draft a formal demand letter.\nSender: ${g(i, "senderName")}\nRecipient: ${g(i, "recipientName")}\nState: ${g(i, "state")}\nDispute type: ${g(i, "category")}\nAmount demanded: ${g(i, "amount")}\nResponse deadline: ${g(i, "deadline", "14")} days\nFacts: ${g(i, "summary")}\n\nMake it ready to send: dated, addressed, with a clear demand, a deadline, and the consequences of non-payment under ${g(i, "state")} law. Where a well-known statute applies (e.g. security-deposit timelines), reference it accurately; otherwise state the rule generally.`,
+      `Draft a formal demand letter.\nSender: ${g(i, "senderName")}\nRecipient: ${g(i, "recipientName")}\nState: ${g(i, "state")}\nDispute type: ${g(i, "category")}\nAmount demanded: ${g(i, "amount")}\nResponse deadline: ${g(i, "deadline", "14")} days\nFacts: ${g(i, "summary")}\n\nMake it ready to send: dated, addressed, with a clear demand, a deadline, and the consequences of non-payment under ${g(i, "state")} law.`,
+    allowedCitations: (i) => citationsFor(g(i, "state"), `${g(i, "category")} ${g(i, "summary")}`),
   },
 
   "dispute-response": {
@@ -105,7 +107,8 @@ Free preview. The full version analyzes the exact letter you received, raises th
     system:
       "You draft professional responses to demand letters, collection notices, and claims for a self-help legal product. You are not a lawyer and do not give legal advice. Read the received letter carefully, identify the sender's claims, and draft a response that advances the user's goal while protecting their rights (no admissions, reserve defenses, request written communication). Cite applicable rules accurately; never fabricate citations. Output only the response letter.",
     prompt: (i) =>
-      `Draft a response letter.\nResponder: ${g(i, "senderName")}\nState: ${g(i, "state")}\nGoal: ${g(i, "goal")}\nLetter received:\n"""${g(i, "received")}"""\nResponder's side: ${g(i, "summary")}\n\nAddress the specific claims in the received letter, advance the stated goal, avoid admissions, reserve all rights, and request written communication. Where a rule clearly applies in ${g(i, "state")}, reference it accurately.`,
+      `Draft a response letter.\nResponder: ${g(i, "senderName")}\nState: ${g(i, "state")}\nGoal: ${g(i, "goal")}\nLetter received:\n"""${g(i, "received")}"""\nResponder's side: ${g(i, "summary")}\n\nAddress the specific claims in the received letter, advance the stated goal, avoid admissions, reserve all rights, and request written communication.`,
+    allowedCitations: (i) => citationsFor(g(i, "state"), `${g(i, "goal")} ${g(i, "received")}`),
   },
 
   "settlement-calculator": {

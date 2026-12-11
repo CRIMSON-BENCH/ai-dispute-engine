@@ -45,10 +45,10 @@ export const FOOTER_COLUMNS = [
   {
     title: "Learn",
     links: [
+      { label: "Demand letters by state", href: "/demand-letter" },
+      { label: "Respond to a letter", href: "/respond-to-demand-letter" },
       { label: "Guides", href: "/guides" },
-      { label: "How to sue", href: "/guides/how-to-sue" },
       { label: "Glossary", href: "/glossary" },
-      { label: "Blog", href: "/blog" },
       { label: "Find a lawyer", href: "/lawyer-referral" },
     ],
   },
