@@ -1,4 +1,5 @@
 import type { DisputeFeature } from "@/lib/ai";
+import type { Citation } from "@/lib/citations/db";
 
 export type FieldType = "text" | "textarea" | "select" | "state" | "money";
 
@@ -22,6 +23,8 @@ export interface ToolUi {
   opusUpgrade: boolean;
   outputKind: "letter" | "analysis" | "calculation";
   submitLabel: string;
+  /** True when this tool verifies every statute/case cited against a real source. Set by toUi(). */
+  verifiesCitations?: boolean;
 }
 
 /** Server-only spec: adds the deterministic preview + the metered-Claude prompt. */
@@ -32,6 +35,8 @@ export interface ToolSpec extends ToolUi {
   preview: (input: Record<string, string>) => string;
   system: string;
   prompt: (input: Record<string, string>) => string;
+  /** Verified citations the AI may use for this request (real statutes only). Enables verification. */
+  allowedCitations?: (input: Record<string, string>) => Citation[];
 }
 
 export function toUi(s: ToolSpec): ToolUi {
@@ -44,6 +49,7 @@ export function toUi(s: ToolSpec): ToolUi {
     opusUpgrade: s.opusUpgrade,
     outputKind: s.outputKind,
     submitLabel: s.submitLabel,
+    verifiesCitations: Boolean(s.allowedCitations),
   };
 }
 

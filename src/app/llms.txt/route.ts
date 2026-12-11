@@ -13,6 +13,8 @@ export function GET() {
         title: "Start here",
         links: [
           { label: "Home", href: SITE.url },
+          { label: "Demand letter templates by state", href: `${SITE.url}/demand-letter` },
+          { label: "How to respond to a demand letter", href: `${SITE.url}/respond-to-demand-letter` },
           { label: "All disputes", href: `${SITE.url}/disputes` },
           { label: "Pricing", href: `${SITE.url}/pricing` },
         ],
