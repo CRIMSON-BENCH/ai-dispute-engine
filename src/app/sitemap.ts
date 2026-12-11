@@ -22,6 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/glossary`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/templates`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/compare`, changeFrequency: "monthly", priority: 0.7 },
+    // Functional AI tools (v2)
+    { url: `${base}/tools`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/tools/demand-letter`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/dispute-response`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/am-i-screwed`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/small-claims-wizard`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/tools/timeline-builder`, changeFrequency: "weekly", priority: 0.7 },
     // Tools (78 pages)
     { url: `${base}/tools/affidavit-generator`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/tools/ai-dispute-chatbot`, changeFrequency: "monthly", priority: 0.7 },

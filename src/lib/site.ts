@@ -14,8 +14,8 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Disputes", href: "/disputes" },
+  { label: "Tools", href: "/tools" },
   { label: "Guides", href: "/guides" },
-  { label: "Templates", href: "/templates" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
 
@@ -30,6 +30,16 @@ export const FOOTER_COLUMNS = [
       { label: "Templates", href: "/templates" },
       { label: "Compare", href: "/compare" },
       { label: "Reviews", href: "/reviews" },
+    ],
+  },
+  {
+    title: "Tools",
+    links: [
+      { label: "Demand letter", href: "/tools/demand-letter" },
+      { label: "Dispute response", href: "/tools/dispute-response" },
+      { label: '"Am I screwed?"', href: "/tools/am-i-screwed" },
+      { label: "Settlement calculator", href: "/tools/settlement-calculator" },
+      { label: "Small claims wizard", href: "/tools/small-claims-wizard" },
     ],
   },
   {
