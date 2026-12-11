@@ -2,6 +2,8 @@ import Link from "next/link";
 import { DISPUTES, CATEGORIES } from "@/lib/disputes";
 import { DisputeCard } from "@/components/DisputeCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
+import { DemoVideo } from "@/components/home/DemoVideo";
+import { HomeTools } from "@/components/home/HomeTools";
 
 const FEATURED_SLUGS = [
   "security-deposit",
@@ -176,6 +178,10 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
+      {/* Demo video + functional tools (Look lane) */}
+      <DemoVideo />
+      <HomeTools />
+
       <section id="how" className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="text-center">

@@ -6,6 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CbNav, CbFooter } from "@crimson-bench/core/branding";
 import { organizationLd, webApplicationLd, jsonLdString } from "@crimson-bench/core/seo";
 import { StickyBar } from "@/components/StickyBar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE, NAV_LINKS, NAV_CTA, FOOTER_COLUMNS, FOOTER_LEGAL } from "@/lib/site";
 import { UPL_FOOTER } from "@/lib/legal";
 
@@ -49,6 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const tree = (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+        {/* No-flash dark-mode init: respects saved choice, falls back to system. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(orgLd) }}
@@ -57,8 +65,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(appLd) }}
         />
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-brand-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+        >
+          Skip to content
+        </a>
         <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
-        <main className="min-h-screen">{children}</main>
+        <main id="main" className="min-h-screen">
+          {children}
+        </main>
         <CbFooter
           appName={SITE.appName}
           columns={footerColumns}
@@ -66,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           disclaimer={UPL_FOOTER}
         />
         <StickyBar />
+        <ThemeToggle />
         <Analytics />
         <SpeedInsights />
       </body>
