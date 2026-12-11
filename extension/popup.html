@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { width: 360px; margin: 0; font: 14px -apple-system, system-ui, sans-serif; color: #0f172a; }
+      header { background: #0d9488; color: #fff; padding: 12px 14px; font-weight: 700; }
+      main { padding: 14px; }
+      button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #0d9488; color: #fff; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: default; }
+      input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; }
+      #out { margin-top: 12px; white-space: pre-wrap; font-size: 13px; line-height: 1.5; max-height: 320px; overflow: auto; }
+      .muted { color: #64748b; font-size: 12px; }
+      .note { margin-top: 12px; padding: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; color: #475569; font-size: 12px; }
+      a { color: #0d9488; }
+    </style>
+  </head>
+  <body>
+    <header>Am I Screwed? — Contract Analyzer</header>
+    <main>
+      <p class="muted">Select a contract on the page (or we&apos;ll use the whole page), then analyze.</p>
+      <input id="key" type="password" placeholder="API key (ade_...)" />
+      <button id="go">Analyze this page</button>
+      <div id="out"></div>
+      <div class="note">
+        Self-help software, not a law firm. Not legal advice. Get a key at
+        <a href="https://www.aidisputeengine.com/developers" target="_blank">aidisputeengine.com/developers</a>.
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
