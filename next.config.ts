@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
   },
   // @crimson-bench/core ships ESM+CJS; keep it external-free so Next bundles it cleanly.
   transpilePackages: ["@crimson-bench/core"],
+  // cb-core's CbNav links to Clerk's default /sign-in · /sign-up; this app uses /login · /signup.
+  async redirects() {
+    return [
+      { source: "/sign-in", destination: "/login", permanent: false },
+      { source: "/sign-in/:path*", destination: "/login", permanent: false },
+      { source: "/sign-up", destination: "/signup", permanent: false },
+      { source: "/sign-up/:path*", destination: "/signup", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;
