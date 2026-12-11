@@ -8,3 +8,12 @@ next-env.d.ts
 # @crimson-bench/core installs from GitHub Packages (needs GITHUB_TOKEN read:packages).
 # Locally it is pack+extracted, so the lockfile can't resolve it — keep it out of git.
 package-lock.json
+
+# Capacitor native build artifacts (the ios/ and android/ projects themselves are committed)
+/ios/App/Pods
+/ios/App/build
+/ios/DerivedData
+/android/.gradle
+/android/build
+/android/app/build
+/android/local.properties
