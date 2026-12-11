@@ -55,8 +55,9 @@ export const FOOTER_COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "Local pages", href: "/local" },
+      { label: "Developers / API", href: "/developers" },
       { label: "For business", href: "/business" },
+      { label: "Local pages", href: "/local" },
       { label: "Contact", href: `mailto:${SITE.contactEmail}` },
     ],
   },

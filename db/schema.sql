@@ -51,3 +51,14 @@ create table if not exists entitlements (
   unique (user_id, kind, ref)
 );
 create index if not exists idx_ent_user on entitlements (user_id);
+
+-- Public API keys (ade_...) → Clerk user id (the metered wallet owner).
+create table if not exists api_keys (
+  id         bigserial   primary key,
+  key        text        not null unique,
+  user_id    text        not null,
+  label      text,
+  created_at timestamptz not null default now(),
+  revoked_at timestamptz
+);
+create index if not exists idx_api_keys_user on api_keys (user_id);

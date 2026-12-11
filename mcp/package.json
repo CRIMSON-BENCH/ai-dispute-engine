@@ -1,0 +1,11 @@
+{
+  "name": "@crimson-bench/ade-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AI Dispute Engine — demand letters, dispute responses, and contract analysis with verified citations.",
+  "type": "module",
+  "bin": { "ade-mcp": "./server.mjs" },
+  "files": ["server.mjs"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}
