@@ -41,7 +41,7 @@ export const TIERS: Tier[] = [
       "Email support",
     ],
     cta: "Choose Basic",
-    href: "/signup?plan=basic",
+    href: "/checkout?plan=basic",
   },
   {
     tier: "Pro",
@@ -57,7 +57,7 @@ export const TIERS: Tier[] = [
       "Priority generation",
     ],
     cta: "Choose Pro",
-    href: "/signup?plan=pro",
+    href: "/checkout?plan=pro",
     highlight: true,
   },
   {
@@ -73,7 +73,7 @@ export const TIERS: Tier[] = [
       "Shared vault",
     ],
     cta: "Choose Family",
-    href: "/signup?plan=family",
+    href: "/checkout?plan=family",
   },
   {
     tier: "Firm",
@@ -88,7 +88,7 @@ export const TIERS: Tier[] = [
       "Priority support",
     ],
     cta: "Choose Firm",
-    href: "/signup?plan=firm",
+    href: "/checkout?plan=firm",
   },
   {
     tier: "Enterprise",
