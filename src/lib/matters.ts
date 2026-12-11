@@ -1,0 +1,68 @@
+import { buildConsentRecord } from "@crimson-bench/core/legal";
+import { SITE } from "./site";
+import { query, hasDb } from "./db";
+
+export type ConsentScope = "signup" | "tool";
+
+/**
+ * Record a versioned, timestamped legal-consent row — the key UPL protection
+ * (BUILD-SPEC §3.6). "signup" is captured once per user when they land post-signup;
+ * "tool" is the per-run acknowledgment before each AI legal output (owner's choice).
+ * Idempotent per (user, version, scope, feature). No-ops cleanly when the DB is unset.
+ */
+export async function recordConsent(input: {
+  userId: string;
+  scope: ConsentScope;
+  feature?: string;
+  ip?: string;
+  userAgent?: string;
+}): Promise<void> {
+  const rec = buildConsentRecord({
+    userId: input.userId,
+    ip: input.ip,
+    userAgent: input.userAgent,
+    appId: SITE.appId,
+  });
+  if (!hasDb()) return;
+  await query(
+    `INSERT INTO legal_consents (user_id, version, scope, feature, accepted_at, ip, user_agent, app_id)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+     ON CONFLICT (user_id, version, scope, feature) DO NOTHING`,
+    [
+      rec.userId,
+      rec.version,
+      input.scope,
+      input.feature ?? "",
+      rec.acceptedAt,
+      rec.ip ?? null,
+      rec.userAgent ?? null,
+      rec.appId ?? SITE.appId,
+    ],
+  );
+}
+
+// Minimal matter/document scaffolds — the Features lane (vault, generators) builds on these.
+export async function createMatter(
+  userId: string,
+  kind: string,
+  title: string,
+): Promise<string | null> {
+  if (!hasDb()) return null;
+  const rows = await query<{ id: string }>(
+    `INSERT INTO matters (user_id, kind, title) VALUES ($1,$2,$3) RETURNING id`,
+    [userId, kind, title],
+  );
+  return rows[0]?.id ?? null;
+}
+
+export async function saveDocument(
+  matterId: string,
+  blobUrl: string,
+  label: string,
+): Promise<void> {
+  if (!hasDb()) return;
+  await query(
+    `INSERT INTO documents (matter_id, blob_url, label) VALUES ($1,$2,$3)`,
+    [matterId, blobUrl, label],
+  );
+}

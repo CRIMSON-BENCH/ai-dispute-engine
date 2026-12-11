@@ -5,3 +5,6 @@ out
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+# @crimson-bench/core installs from GitHub Packages (needs GITHUB_TOKEN read:packages).
+# Locally it is pack+extracted, so the lockfile can't resolve it — keep it out of git.
+package-lock.json

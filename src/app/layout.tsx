@@ -1,38 +1,78 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { ClerkProvider } from "@clerk/nextjs";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CbNav, CbFooter } from "@crimson-bench/core/branding";
+import { organizationLd, webApplicationLd, jsonLdString } from "@crimson-bench/core/seo";
 import { StickyBar } from "@/components/StickyBar";
+import { SITE, NAV_LINKS, NAV_CTA, FOOTER_COLUMNS, FOOTER_LEGAL } from "@/lib/site";
+import { UPL_FOOTER } from "@/lib/legal";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: "AI Dispute Engine — AI Demand Letters in 60 Seconds",
     template: "%s | AI Dispute Engine",
   },
   description:
-    "Generate professional demand letters, DMCA takedowns, medical appeals, and credit disputes in 60 seconds. First letter free. No lawyer needed.",
+    "Generate professional demand letters, dispute responses, and self-help legal documents in 60 seconds — with the right state statutes cited. Self-help software, not a law firm.",
   openGraph: {
     title: "AI Dispute Engine — Fight Back and Win",
     description:
-      "AI-powered demand letters that cite the right statutes. First letter free.",
+      "AI-powered demand letters and dispute tools that cite the right statutes. Preview free.",
     siteName: "AI Dispute Engine",
+    url: SITE.url,
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
+const navLinks = NAV_LINKS.map((l) => ({ label: l.label, href: l.href }));
+const navCta = { label: NAV_CTA.label, href: NAV_CTA.href };
+const footerColumns = FOOTER_COLUMNS.map((c) => ({
+  title: c.title,
+  links: c.links.map((l) => ({ label: l.label, href: l.href })),
+}));
+const footerLegal = FOOTER_LEGAL.map((l) => ({ label: l.label, href: l.href }));
+
+const orgLd = organizationLd({ name: SITE.appName, url: SITE.url });
+const appLd = webApplicationLd({
+  name: SITE.appName,
+  url: SITE.url,
+  description: SITE.tagline,
+  category: "LegalService",
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+  const tree = (
+    <html lang="en" suppressHydrationWarning>
       <body className="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-        <Navbar />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(orgLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(appLd) }}
+        />
+        <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
         <main className="min-h-screen">{children}</main>
-        <Footer />
+        <CbFooter
+          appName={SITE.appName}
+          columns={footerColumns}
+          legal={footerLegal}
+          disclaimer={UPL_FOOTER}
+        />
         <StickyBar />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
+
+  // Wrap in Clerk only when configured, so `next build` + preview work before the owner
+  // adds the keys. cb-core's middleware no-ops the same way (BUILD-SPEC §3.2).
+  return hasClerk ? <ClerkProvider>{tree}</ClerkProvider> : tree;
 }
