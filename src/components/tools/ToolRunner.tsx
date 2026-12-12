@@ -10,6 +10,7 @@ import { PerRunConsent } from "@/components/legal/PerRunConsent";
 import { AttorneyReviewUpsell } from "@/components/legal/AttorneyReviewUpsell";
 import { CitationReport, type CitationReportMeta } from "@/components/legal/CitationReport";
 import { PacketButton } from "@/components/legal/PacketButton";
+import { CertifiedMailPanel } from "@/components/legal/CertifiedMailPanel";
 import { SITE } from "@/lib/site";
 
 type Phase = "form" | "preview" | "result";
@@ -221,6 +222,8 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                 }}
               />
             )}
+
+            {phase === "result" && <CertifiedMailPanel letter={result} title={ui.title} />}
 
             {phase === "result" && <AttorneyReviewUpsell matter={ui.title.toLowerCase()} />}
 
