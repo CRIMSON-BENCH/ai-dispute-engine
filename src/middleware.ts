@@ -10,6 +10,7 @@ const PROTECTED = [
   "/api/ai(.*)",
   "/api/tools(.*)",
   "/api/vault(.*)",
+  "/api/mail(.*)",
 ];
 
 // cb-core's Clerk middleware THROWS when keys are missing (it does not no-op). This app is a
