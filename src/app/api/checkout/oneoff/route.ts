@@ -33,7 +33,9 @@ export async function POST(req: Request) {
       // CANON: charge the shared family/tool/add-on tier price — the specific SKU is recorded
       // in metadata (and our DB on the webhook), never as a per-SKU Stripe product.
       lookupKey: checkoutPriceKey(product),
-      successUrl: `${SITE.url}${product.href}?purchase=success`,
+      // Land on a dedicated dynamic success page (fires the one-off "paid" conversion), then
+      // forward back to the product — keeps the 30k static catalog pages free of tracking params.
+      successUrl: `${SITE.url}/checkout/success?to=${encodeURIComponent(product.href)}`,
       cancelUrl: `${SITE.url}${product.href}?purchase=cancel`,
       clientReferenceId: userId,
       allowPromotionCodes: true,
