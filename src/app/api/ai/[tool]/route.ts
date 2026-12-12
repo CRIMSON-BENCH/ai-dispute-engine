@@ -6,6 +6,8 @@ import { getSpec } from "@/lib/tools/specs";
 import { runTool } from "@/lib/tools/run";
 import { recordConsent, createMatter, saveDocument } from "@/lib/matters";
 import { storePrivateDocument } from "@/lib/blob";
+import { notifyAssetReady, currentUserContact } from "@/lib/notify";
+import { SITE } from "@/lib/site";
 
 // PAID, metered, protected (Clerk + wallet). This is the in-app path that calls Claude.
 export const dynamic = "force-dynamic";
@@ -70,6 +72,21 @@ export async function POST(
       }
     } catch {
       /* vault is optional; the output still returns */
+    }
+
+    // "Your letter/packet is ready" (best-effort; UPL footer injected by cb-core). Never blocks.
+    {
+      const contact = await currentUserContact();
+      if (contact) {
+        await notifyAssetReady({
+          to: contact.email,
+          name: contact.firstName,
+          artifactLabel: spec.title,
+          resultUrl: `${SITE.url}/vault`,
+          summary: `Your ${spec.title.toLowerCase()} is ready to review and download in your secure vault.`,
+          idempotencyKey: `${userId}:asset:${run.ref ?? vaultDocId ?? ""}`,
+        });
+      }
     }
 
     return NextResponse.json({
