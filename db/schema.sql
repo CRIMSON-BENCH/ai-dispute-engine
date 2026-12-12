@@ -8,7 +8,7 @@ create table if not exists legal_consents (
   id          bigserial primary key,
   user_id     text        not null,
   version     text        not null,
-  scope       text        not null default 'signup',   -- 'signup' | 'tool'
+  scope       text        not null default 'signup',   -- 'signup' | 'tool' | 'purchase'
   feature     text        not null default '',
   accepted_at timestamptz not null default now(),
   ip          text,

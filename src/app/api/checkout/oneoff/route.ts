@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@crimson-bench/core/auth";
 import { checkout, stripeConfigured } from "@/lib/stripe";
 import { oneOffBySku, checkoutPriceKey } from "@/lib/catalog";
+import { recordConsent } from "@/lib/matters";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +22,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
 
-  const body = (await req.json().catch(() => ({}))) as { sku?: string };
+  const body = (await req.json().catch(() => ({}))) as { sku?: string; ack?: boolean };
   const product = body.sku ? oneOffBySku(body.sku) : undefined;
   if (!product) {
     return NextResponse.json({ error: "unknown_sku" }, { status: 400 });
   }
+
+  // Per-purchase clickwrap is mandatory (BUILD-SPEC §3.6, UPL). No ack → no checkout.
+  if (body.ack !== true) {
+    return NextResponse.json({ error: "ack_required" }, { status: 400 });
+  }
+  // Record the acknowledgement (versioned + timestamped + IP) before taking payment.
+  await recordConsent({
+    userId,
+    scope: "purchase",
+    feature: `sku:${product.sku}`,
+    ip: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined,
+    userAgent: req.headers.get("user-agent") || undefined,
+  });
 
   try {
     const session = await checkout({

@@ -2,7 +2,7 @@ import { buildConsentRecord } from "@crimson-bench/core/legal";
 import { SITE } from "./site";
 import { query, hasDb } from "./db";
 
-export type ConsentScope = "signup" | "tool";
+export type ConsentScope = "signup" | "tool" | "purchase";
 
 /**
  * Record a versioned, timestamped legal-consent row — the key UPL protection
