@@ -255,6 +255,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Defendant-side front door — the wedge: competitors are plaintiff-only */}
+      <section className="border-t border-slate-200 bg-slate-950 text-white dark:border-slate-800">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold text-teal-400">Got a demand letter — or got sued?</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                You&apos;re on defense. Most tools ignore you.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-300">
+                Demand-letter generators arm the person coming after you. We help you
+                <strong className="text-white"> respond</strong> — a firm, no-admissions reply,
+                a read on what they&apos;ll do next, and a plain-English risk check, all grounded in
+                verified law.
+              </p>
+              <Link
+                href="/respond-to-demand-letter"
+                className="mt-6 inline-flex items-center rounded-lg bg-teal-600 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-teal-500"
+              >
+                Respond to a letter
+                <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </Link>
+            </div>
+            <div className="grid gap-3">
+              {[
+                { href: "/tools/dispute-response", title: "Draft your response", desc: "No-admissions reply to a demand or collection letter." },
+                { href: "/tools/response-predictor", title: "Predict their next move", desc: "See what's likely next — and draft your counter." },
+                { href: "/tools/am-i-screwed", title: "“Am I screwed?” analyzer", desc: "Paste a contract or notice; get a risk read." },
+              ].map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className="group rounded-xl border border-slate-700/60 bg-slate-900/60 p-4 transition hover:border-teal-500/60"
+                >
+                  <p className="text-sm font-semibold text-white group-hover:text-teal-400">{t.title}</p>
+                  <p className="mt-1 text-xs text-slate-400">{t.desc}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured disputes */}
       <section className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
