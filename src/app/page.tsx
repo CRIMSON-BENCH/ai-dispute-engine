@@ -177,6 +177,53 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Verified-Citation wedge — the differentiator: we never make up the law */}
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-400">
+                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Verified-Citation Standard
+              </p>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+                We never make up the law.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                Every statute in your letter is checked against a real source before you see it. If
+                we can&apos;t verify a citation, we remove it and state the rule in plain words — we
+                never invent one. Other AI legal tools have been penalized by regulators for
+                overstating what they can do. We built the opposite.
+              </p>
+              <Link
+                href="/verified"
+                className="mt-6 inline-flex items-center font-semibold text-teal-600 transition hover:text-teal-500 dark:text-teal-400"
+              >
+                See how verification works
+                <svg className="ml-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-green-200 bg-green-50 p-6 dark:border-green-900 dark:bg-green-950/30">
+              <p className="text-sm font-semibold text-green-800 dark:text-green-300">
+                Every letter ships with a Verified Citation Report
+              </p>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Each statute checked against its official source",
+                  "Unverifiable citations removed — never guessed",
+                  "Sources you can click, with the date checked",
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
       {/* Demo video + functional tools (Look lane) */}
       <DemoVideo />

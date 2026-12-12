@@ -16,6 +16,7 @@ export const NAV_LINKS = [
   { label: "Disputes", href: "/disputes" },
   { label: "Tools", href: "/tools" },
   { label: "Catalog", href: "/catalog" },
+  { label: "Verified", href: "/verified" },
   { label: "Guides", href: "/guides" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
@@ -49,6 +50,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Demand letters by state", href: "/demand-letter" },
       { label: "Respond to a letter", href: "/respond-to-demand-letter" },
+      { label: "How we verify the law", href: "/verified" },
       { label: "Guides", href: "/guides" },
       { label: "Glossary", href: "/glossary" },
       { label: "Find a lawyer", href: "/lawyer-referral" },

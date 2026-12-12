@@ -8,15 +8,11 @@ import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
 import { StateUplNotice } from "@/components/legal/StateUplNotice";
 import { PerRunConsent } from "@/components/legal/PerRunConsent";
 import { AttorneyReviewUpsell } from "@/components/legal/AttorneyReviewUpsell";
+import { CitationReport, type CitationReportMeta } from "@/components/legal/CitationReport";
 
 type Phase = "form" | "preview" | "result";
 type Notice = { kind: string; msg: string; href?: string; cta?: string } | null;
-type CitationMeta = {
-  verified: string[];
-  removed: string[];
-  allVerified: boolean;
-  sources: { label: string; citation: string; url?: string; note?: string }[];
-} | null;
+type CitationMeta = CitationReportMeta | null;
 
 export function ToolRunner({ ui }: { ui: ToolUi }) {
   const [input, setInput] = useState<Record<string, string>>({});
@@ -199,47 +195,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                 {phase === "result" ? result : preview}
               </pre>
 
-              {phase === "result" && citations && (
-                <div className="mt-5 rounded-lg border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-950/30">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-green-800 dark:text-green-300">
-                    <ShieldCheck className="h-4 w-4" aria-hidden />
-                    {citations.allVerified
-                      ? "Citations verified against source"
-                      : "Verified citations only"}
-                  </div>
-                  {citations.sources.length > 0 ? (
-                    <ul className="mt-2 space-y-1 text-sm text-slate-700 dark:text-slate-300">
-                      {citations.sources.map((s) => (
-                        <li key={s.citation}>
-                          <span className="font-medium">{s.citation}</span>
-                          {s.label ? ` — ${s.label}` : ""}{" "}
-                          {s.url && (
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-brand-700 underline dark:text-brand-400"
-                            >
-                              source
-                            </a>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                      No specific statute was cited — the letter states the rule in general terms
-                      rather than risk an unverified citation.
-                    </p>
-                  )}
-                  {citations.removed.length > 0 && (
-                    <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                      {citations.removed.length} unverifiable citation(s) were removed and replaced
-                      with neutral wording.
-                    </p>
-                  )}
-                </div>
-              )}
+              {phase === "result" && citations && <CitationReport meta={citations} />}
 
               {/* UPL notice on EVERY output (owner's SET 3). */}
               <UplDisclaimer className="mt-5" />
