@@ -20,6 +20,9 @@ export type DisputeFeature =
   | "debt-validation"
   | "timeline-builder"
   | "small-claims-wizard"
+  | "evidence-to-demand"
+  | "response-predictor"
+  | "escalation-pack"
   | "doc-vault"
   | "chatbot";
 

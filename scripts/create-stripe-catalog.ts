@@ -15,6 +15,7 @@ import {
   productMetadata,
   yearlyFromMonthlyCents,
 } from "@crimson-bench/core/stripe";
+import { tierPrices, oneOffLookupKey } from "@/lib/catalog";
 
 const APP_ID = "dis";
 const apply = process.argv.includes("--apply");
@@ -87,30 +88,33 @@ async function createPlans() {
   }
 }
 
-// ── One-off demand-letter catalog (state × type × tone) → scales to 10K ──
-const STATES = ["California", "Texas", "New York", "Florida", "Illinois"]; // extend to all 50
-const TYPES = ["security-deposit", "unpaid-invoice", "contractor-breach", "insurance-denial"];
-const TONES = ["firm", "professional", "final"];
-
+// ── One-off price TIERS (CANON) ──────────────────────────────────────────────
+// Stripe holds only a SMALL fixed set of prices — family tiers (letter/kit/DFY), one per AI
+// tool, and purchasable add-ons — dozens total, NOT a product per dispute SKU. The ~88 dispute
+// × family SKUs map to these tiers at checkout; the specific SKU is recorded in our DB +
+// Checkout Session metadata (see /api/checkout/oneoff + the Stripe webhook), never in Stripe.
 async function createCatalog() {
+  const tiers = tierPrices();
   let n = 0;
-  outer: for (const st of STATES) {
-    for (const ty of TYPES) {
-      for (const tone of TONES) {
-        if (n >= limit) break outer;
-        const slug = `${st}-${ty}-${tone}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        const id = catalogId({ appId: APP_ID, family: "letter", slug });
-        await ensureProduct(
-          id,
-          `Demand letter — ${ty.replace(/-/g, " ")} (${st}, ${tone})`,
-          productMetadata({ appId: APP_ID, family: "letter", catalog: "demand-letters", seoSlug: slug, license: "oneoff" }),
-        );
-        await ensurePrice(id, priceLookupKeys(id).monthly.replace(/_m$/, ""), 999);
-        n++;
-      }
-    }
+  for (const t of tiers) {
+    if (n >= limit) break;
+    await ensureProduct(
+      t.id,
+      `AI Dispute Engine — ${t.label}`,
+      productMetadata({
+        appId: APP_ID,
+        family: t.family,
+        catalog: "catalog",
+        seoSlug: t.slug,
+        license: "oneoff",
+      }),
+    );
+    await ensurePrice(t.id, oneOffLookupKey(t.id), Math.round(t.priceUsd * 100));
+    n++;
   }
-  console.log(`${apply ? "created" : "would create"} ${n} catalog products (limit ${limit}).`);
+  console.log(
+    `${apply ? "created" : "would create"} ${n} fixed price tiers (dispute SKUs map to these; limit ${limit}).`,
+  );
 }
 
 (async () => {

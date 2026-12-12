@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container, Section, PriceCard } from "@crimson-bench/core/ui";
+import { ShieldCheck } from "lucide-react";
 import { TIERS } from "@/lib/pricing";
+import { CATALOG_STATS, WEDGE } from "@/lib/catalog";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
 
 export const metadata: Metadata = {
@@ -43,6 +46,28 @@ export default function PricingPage() {
         <p className="mt-6 text-center text-sm text-slate-500">
           Paid plans: yearly billing saves 20% (e.g. Pro is $11.99/mo billed yearly). Cancel anytime.
         </p>
+
+        {/* À la carte — buy once, no subscription (owner Set 2) */}
+        <div className="mx-auto mt-16 max-w-4xl rounded-2xl border border-slate-200 p-8 dark:border-slate-700">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">Just one dispute? Buy à la carte.</h2>
+              <p className="mt-2 text-slate-600 dark:text-slate-400">
+                No subscription needed. A single AI letter is $12.99, a full dispute kit $19.99 —
+                across {CATALOG_STATS.disputeTypes} dispute types.
+              </p>
+              <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-green-700 dark:text-green-400">
+                <ShieldCheck className="h-4 w-4" aria-hidden /> {WEDGE}
+              </p>
+            </div>
+            <Link
+              href="/catalog"
+              className="shrink-0 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+            >
+              Browse the catalog
+            </Link>
+          </div>
+        </div>
 
         <UplDisclaimer className="mx-auto mt-12 max-w-2xl" />
       </Container>
