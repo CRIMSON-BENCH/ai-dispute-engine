@@ -1,6 +1,6 @@
 import type { ToolSpec } from "./types";
 import { US_STATES } from "./types";
-import { citationsFor } from "@/lib/citations/db";
+import { citationsFor, stateByName } from "@/lib/citations/db";
 
 const today = () =>
   new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -135,15 +135,23 @@ Free preview. The full version analyzes the exact letter you received, raises th
       const liab = LIABILITY_MULT[g(i, "liability", "Disputed")] ?? 0.6;
       const low = econ * lo * liab;
       const high = econ * hi * liab;
+      // Ground the range against the state's verified small-claims cap — a real venue check.
+      const st = stateByName(g(i, "state"));
+      const cap = st?.smallClaimsLimit;
+      const venue = cap
+        ? high > cap
+          ? `\n• Venue check: the top of this range is above ${st!.name}'s small-claims limit of ${money(cap)}. You'd file in a higher court, or cap/split your claim to stay in small claims.`
+          : `\n• Venue check: this range is within ${st!.name}'s small-claims limit of ${money(cap)}, so small claims is an option (${st!.courtName}).`
+        : "";
       return `Estimated settlement range: ${money(low)} – ${money(high)}
 
 How we got there (deterministic estimate):
 • Economic damages: ${money(econ)}
 • Severity multiplier (${g(i, "severity", "Moderate")}): ${lo}×–${hi}×
 • Liability factor (${g(i, "liability", "Disputed")}): ${liab}×
-• Range = damages × severity × liability
+• Range = damages × severity × liability${venue}
 
-This is a rough, general estimate for ${g(i, "category", "your claim")} in ${g(i, "state", "your state")} — not an appraisal of your case.
+This is a rough, general estimate for ${g(i, "category", "your claim")} in ${g(i, "state", "your state")} — not an appraisal, prediction, or guarantee of your case outcome.
 
 ———
 Free preview. Unlock the AI explanation to see how ${g(i, "state", "your state")} rules, comparable outcomes, and your specific facts move the number.`;
