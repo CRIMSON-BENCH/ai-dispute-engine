@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { DISPUTES } from "@/lib/disputes";
-import { getAllLocalPageSlugs } from "@/lib/cities";
 import { STATES } from "@/lib/states";
 import { COMPANIES } from "@/lib/companies";
 import { COMPARISONS } from "@/lib/comparisons";
@@ -128,14 +127,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // 27,816 local SEO pages
-  const localPages: MetadataRoute.Sitemap = getAllLocalPageSlugs().map(
-    (slug) => ({
-      url: `${base}/local/${slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })
-  );
+  // local/[slug] pages are intentionally EXCLUDED from the sitemap.
+  // Per SEO-CONTENT-PLAYBOOK §5/§8 they are noindex (doorway: city pages whose
+  // only difference from their siblings is a swapped city name), so only
+  // indexable pages belong here. See SEO-AUDIT.md and scripts/seo-audit.mjs.
 
   // 51 state guide pages
   const stateGuidePages: MetadataRoute.Sitemap = STATES.map((s) => ({
@@ -177,7 +172,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...disputePages,
-    ...localPages,
     ...stateGuidePages,
     ...stateDisputePages,
     ...companyPages,
