@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
 import Link from "next/link";
+import { acknowledgementText } from "@crimson-bench/core/legal";
 import { SITE } from "@/lib/site";
-import { purchaseAck } from "@/components/legal/purchaseAck";
 
 type State = "consent" | "loading" | "login" | "unavailable" | "error";
 
@@ -57,7 +57,9 @@ export function CheckoutClient() {
               onChange={(e) => setAcked(e.target.checked)}
               className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
             />
-            <span className="text-sm text-slate-700 dark:text-slate-300">{purchaseAck(SITE.appName)}</span>
+            <span className="text-sm text-slate-700 dark:text-slate-300">
+              {acknowledgementText({ appName: SITE.appName, context: "purchase" })}
+            </span>
           </label>
           <button
             onClick={start}

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { track } from "@vercel/analytics";
 import Link from "next/link";
+import { acknowledgementText } from "@crimson-bench/core/legal";
 import { SITE } from "@/lib/site";
-import { purchaseAck } from "@/components/legal/purchaseAck";
 
 /**
  * À-la-carte purchase button → POST /api/checkout/oneoff → Stripe Checkout (payment mode).
@@ -81,7 +81,7 @@ export function BuyButton({
           className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
         />
         <span className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-          {purchaseAck(SITE.appName)}
+          {acknowledgementText({ appName: SITE.appName, context: "purchase" })}
         </span>
       </label>
       <button onClick={buy} disabled={loading || !acked} className={`mt-2 ${btnClass}`}>
