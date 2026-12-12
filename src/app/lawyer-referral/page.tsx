@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { referralConfigured, referralUrl } from "@/lib/referral";
 
 export const metadata: Metadata = {
   title: "Find a Lawyer Near You — AI Dispute Engine",
   description:
-    "When your case goes beyond a demand letter, connect with a verified attorney in your area. Free initial consultations available.",
+    "When your case goes beyond a demand letter, here's how to find a licensed attorney who handles your dispute — and what to bring to the consult.",
   openGraph: {
     title: "Find a Lawyer Near You — AI Dispute Engine",
     description:
-      "Some fights need a lawyer. We match you with verified attorneys who handle your exact case type.",
+      "Some fights need a lawyer. Here's when to get one, how to find a licensed attorney for your case type, and what to bring.",
   },
 };
 
@@ -99,15 +100,15 @@ const steps = [
   },
   {
     step: "2",
-    title: "We match you with attorneys who handle that exact case type",
+    title: "Get matched to attorneys who handle that case type",
     description:
-      "Our network includes thousands of verified attorneys across all 50 states, filtered by practice area and location.",
+      "You're pointed to attorneys licensed in your state and matched to your type of dispute.",
   },
   {
     step: "3",
     title: "Free initial consultation",
     description:
-      "Most attorneys in our network offer a free initial consultation so you can discuss your case before committing.",
+      "Many attorneys offer a free initial consultation, so you can discuss your case before committing.",
   },
 ];
 
@@ -118,11 +119,11 @@ const faqs = [
   },
   {
     q: "How much does the referral cost me?",
-    a: "Nothing. The referral is free to you. AI Dispute Engine earns a referral fee from the attorney at no additional cost to you. This never affects the legal fees your attorney quotes.",
+    a: "Nothing. The referral is free to you. AI Dispute Engine may earn a referral fee at no additional cost to you, and that never affects the legal fees your attorney quotes.",
   },
   {
-    q: "How are attorneys selected for the network?",
-    a: "We only refer to attorneys with 4.5+ ratings, 5+ years of experience, active bar membership, and malpractice insurance. We verify credentials annually.",
+    q: "How are attorneys selected?",
+    a: "We refer only to attorneys who are licensed and in good standing in your state and who handle your type of case. Any attorney you speak with is an independent practitioner, not an employee of AI Dispute Engine.",
   },
   {
     q: "What if I already sent a demand letter through AI Dispute Engine?",
@@ -131,6 +132,8 @@ const faqs = [
 ];
 
 export default function LawyerReferralPage() {
+  const matching = referralConfigured();
+  const ref = referralUrl();
   return (
     <div className="bg-white dark:bg-slate-950">
       {/* Breadcrumb */}
@@ -150,14 +153,14 @@ export default function LawyerReferralPage() {
         {/* Hero */}
         <div className="text-center">
           <p className="text-sm font-semibold text-teal-600 dark:text-teal-400">
-            Attorney Referral Network
+            Talk to a licensed attorney
           </p>
           <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
             Some Fights Need a Lawyer. We&apos;ll Help You Find One.
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-            When your case goes beyond a demand letter, connect with a verified
-            attorney in your area.
+            When your case goes beyond a demand letter, here&apos;s how to find a
+            licensed attorney who handles your dispute — and what to bring.
           </p>
         </div>
 
@@ -264,31 +267,61 @@ export default function LawyerReferralPage() {
           </div>
         </div>
 
-        {/* CTA */}
+        {/* CTA — env-gated: a real partner link when connected, honest guidance otherwise */}
         <div className="mt-20 text-center">
-          <h2 className="text-2xl font-bold">
-            Ready to talk to an attorney?
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-400">
-            Tell us about your case and we&apos;ll match you with a verified
-            attorney in your area. Most offer a free initial consultation.
-          </p>
-          <Link
-            href="/lawyer-referral/find"
-            className="mt-8 inline-flex items-center justify-center rounded-lg bg-teal-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-500"
-          >
-            Find a Lawyer Near You
-          </Link>
+          <h2 className="text-2xl font-bold">Ready to talk to an attorney?</h2>
+          {matching && ref ? (
+            <>
+              <p className="mx-auto mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+                Get matched with a licensed attorney in your area who handles your case type. Many
+                offer a free initial consultation. Bring your{" "}
+                <Link href="/vault" className="font-medium text-teal-600 underline dark:text-teal-400">
+                  packet, timeline, and citation report
+                </Link>{" "}
+                to make the most of it.
+              </p>
+              <a
+                href={ref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center justify-center rounded-lg bg-teal-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-500"
+              >
+                Find a lawyer near you
+              </a>
+            </>
+          ) : (
+            <>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400">
+                Direct attorney matching is rolling out. In the meantime, you have two strong
+                options: have a licensed attorney review your letter before you send it, or use your
+                state bar association&apos;s own lawyer referral service. Either way, bring your{" "}
+                <Link href="/vault" className="font-medium text-teal-600 underline dark:text-teal-400">
+                  packet, timeline, and citation report
+                </Link>
+                .
+              </p>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/tools/attorney-review"
+                  className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-500"
+                >
+                  Add an attorney review
+                </Link>
+                <span className="text-sm text-slate-500 dark:text-slate-400">
+                  or search your state bar association&apos;s lawyer referral service
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Disclaimer */}
         <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900/50">
           <p className="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            AI Dispute Engine earns a referral fee at no additional cost to you.
-            We are not a law firm and do not provide legal advice. Attorney
-            referrals are based on practice area and location. The attorneys in
-            our network are independent practitioners and are not employees or
-            agents of AI Dispute Engine. Results vary by case.
+            AI Dispute Engine may earn a referral fee at no additional cost to you.
+            We are not a law firm and do not provide legal advice. Any attorney we
+            refer you to is an independent practitioner, not an employee or agent of
+            AI Dispute Engine. Results vary by case.
           </p>
         </div>
       </div>
@@ -302,7 +335,7 @@ export default function LawyerReferralPage() {
             "@type": "Service",
             name: "AI Dispute Engine Lawyer Referral",
             description:
-              "Free attorney referral service connecting consumers with verified lawyers across all 50 states.",
+              "Guidance on when and how to find a licensed attorney for your dispute, and a free referral to an independent attorney where available.",
             provider: {
               "@type": "Organization",
               name: "AI Dispute Engine",
