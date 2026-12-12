@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { US_STATES, type ToolUi } from "@/lib/tools/types";
 import { ShieldCheck } from "lucide-react";
@@ -30,6 +30,20 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [copied, setCopied] = useState(false);
+
+  // One-time prefill handoff from another tool (e.g. the Evidence Organizer → this letter).
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(`ade_prefill_${ui.slug}`);
+      if (raw) {
+        const obj = JSON.parse(raw) as Record<string, string>;
+        setInput((p) => ({ ...p, ...obj }));
+        localStorage.removeItem(`ade_prefill_${ui.slug}`);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [ui.slug]);
 
   const set = (k: string, v: string) => setInput((p) => ({ ...p, [k]: v }));
   const missing = ui.fields
