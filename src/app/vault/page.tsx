@@ -11,8 +11,8 @@ export const metadata: Metadata = { title: "Document vault" };
 const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
 interface Doc {
+  id: string;
   label: string;
-  blob_url: string;
   created_at: string | null;
 }
 
@@ -50,7 +50,7 @@ export default async function VaultPage() {
   let docs: Doc[] = [];
   if (hasDb()) {
     docs = await query<Doc>(
-      `SELECT d.label, d.blob_url, d.created_at
+      `SELECT d.id, d.label, d.created_at
        FROM documents d JOIN matters m ON m.id = d.matter_id
        WHERE m.user_id = $1
        ORDER BY d.created_at DESC
@@ -78,8 +78,8 @@ export default async function VaultPage() {
   return (
     <Shell>
       <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-        {docs.map((d, i) => (
-          <li key={i} className="flex items-center gap-3 p-4">
+        {docs.map((d) => (
+          <li key={d.id} className="flex items-center gap-3 p-4">
             <FileText className="h-5 w-5 shrink-0 text-brand-600" aria-hidden />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-slate-900 dark:text-white">{d.label}</p>
@@ -93,7 +93,12 @@ export default async function VaultPage() {
                 </p>
               )}
             </div>
-            <span className="ml-auto text-xs text-slate-400">Stored securely</span>
+            <a
+              href={`/api/vault/${d.id}`}
+              className="ml-auto shrink-0 text-xs font-medium text-brand-700 hover:underline dark:text-brand-400"
+            >
+              Download
+            </a>
           </li>
         ))}
       </ul>

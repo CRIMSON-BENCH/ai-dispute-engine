@@ -59,10 +59,11 @@ export async function saveDocument(
   matterId: string,
   blobUrl: string,
   label: string,
-): Promise<void> {
-  if (!hasDb()) return;
-  await query(
-    `INSERT INTO documents (matter_id, blob_url, label) VALUES ($1,$2,$3)`,
+): Promise<string | null> {
+  if (!hasDb()) return null;
+  const rows = await query<{ id: string }>(
+    `INSERT INTO documents (matter_id, blob_url, label) VALUES ($1,$2,$3) RETURNING id`,
     [matterId, blobUrl, label],
   );
+  return rows[0]?.id ?? null;
 }
