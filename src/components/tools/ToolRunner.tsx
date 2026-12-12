@@ -12,6 +12,7 @@ import { CitationReport, type CitationReportMeta } from "@/components/legal/Cita
 import { PacketButton } from "@/components/legal/PacketButton";
 import { CertifiedMailPanel } from "@/components/legal/CertifiedMailPanel";
 import { DeadlineTimeline } from "@/components/legal/DeadlineTimeline";
+import { SignatureBlock, type Signature } from "@/components/legal/SignatureBlock";
 import { SITE } from "@/lib/site";
 
 type Phase = "form" | "preview" | "result";
@@ -25,6 +26,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
   const [result, setResult] = useState("");
   const [citations, setCitations] = useState<CitationMeta>(null);
   const [vaultPath, setVaultPath] = useState<string | null>(null);
+  const [signature, setSignature] = useState<Signature | null>(null);
   const [consent, setConsent] = useState(false);
   const [useOpus, setUseOpus] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -107,6 +109,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
       setResult(d.text ?? "");
       setCitations(d.citationMeta ?? null);
       setVaultPath(d.vaultPath ?? null);
+      setSignature(null);
       setPhase("result");
     } catch {
       setNotice({ kind: "error", msg: "Generation failed. Please try again." });
@@ -222,6 +225,8 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
               )}
             </div>
 
+            {phase === "result" && <SignatureBlock onSign={setSignature} />}
+
             {phase === "result" && (
               <PacketButton
                 className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand-300 bg-white px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:border-brand-400 hover:bg-brand-50 dark:border-brand-700 dark:bg-slate-900 dark:text-brand-300"
@@ -234,6 +239,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                   checkedAt: citations?.checkedAt,
                   sources: citations?.sources ?? [],
                   removedCount: citations?.removed.length ?? 0,
+                  signature: signature ?? undefined,
                 }}
               />
             )}

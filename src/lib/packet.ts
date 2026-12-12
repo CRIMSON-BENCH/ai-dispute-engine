@@ -18,6 +18,7 @@ export interface PacketInput {
   checkedAt?: string; // ISO
   sources: PacketSource[];
   removedCount?: number;
+  signature?: { name: string; dateISO: string }; // self-adopted e-signature
 }
 
 function esc(s: string): string {
@@ -55,6 +56,15 @@ export function buildPacketHtml(p: PacketInput): string {
   const date = fmtDate();
   const checked = p.checkedAt ? fmtDate(p.checkedAt) : "";
   const letterHtml = esc(p.letter).replace(/\n/g, "<br/>");
+
+  const signatureBlock = p.signature
+    ? `<div class="sig">
+        <div class="sig-line">${esc(p.signature.name)}</div>
+        <div class="note">Electronically signed by ${esc(p.signature.name)} on ${esc(
+          fmtDate(p.signature.dateISO),
+        )}. A fully executed agreement is signed by all parties.</div>
+      </div>`
+    : "";
 
   const sourcesRows = p.sources.length
     ? p.sources
@@ -102,6 +112,8 @@ export function buildPacketHtml(p: PacketInput): string {
   ol, ul { margin: 6px 0 0; padding-left: 20px; }
   li { margin: 4px 0; }
   .verified-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 6px; padding: 2px 8px; font-size: 9.5pt; font-weight: 700; }
+  .sig { margin-top: 26px; }
+  .sig-line { font-family: "Segoe Script", "Snell Roundhand", cursive; font-size: 18pt; border-bottom: 1px solid #111827; display: inline-block; padding: 0 24px 2px; min-width: 240px; }
   .footer { position: fixed; bottom: 0.45in; left: 0; right: 0; text-align: center; color: #6b7280; font-size: 8.5pt; padding-top: 6px; border-top: 1px solid #e5e7eb; }
   @media screen { body { background: #f1f5f9; } .wrap { background: #fff; margin: 24px auto; box-shadow: 0 1px 8px rgba(0,0,0,0.08); } .noprint { position: sticky; top: 0; } }
   @media print { .noprint { display: none !important; } }
@@ -123,6 +135,7 @@ export function buildPacketHtml(p: PacketInput): string {
     <div class="section">
       <h2>1 · Your letter</h2>
       <div class="letter">${letterHtml}</div>
+      ${signatureBlock}
     </div>
 
     <div class="section">
