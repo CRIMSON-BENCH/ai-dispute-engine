@@ -23,11 +23,14 @@ export interface RunResult {
  * Shared by the in-app route and the public API so both behave identically. Metered via
  * cb-core (wallet debit→run→settle); throws InsufficientTokens / AiNotConfigured upward.
  */
+export type OutputLanguage = "en" | "es";
+
 export async function runTool(
   spec: ToolSpec,
   input: Record<string, string>,
   userId: string,
   wantPremium: boolean,
+  language: OutputLanguage = "en",
 ): Promise<RunResult> {
   const allowed = spec.allowedCitations ? spec.allowedCitations(input) : [];
   let prompt = spec.prompt(input);
@@ -38,6 +41,14 @@ export async function runTool(
         ? "VERIFIED CITATIONS YOU MAY USE (cite ONLY these, exactly as written; never invent, alter, or add any statute or case citation):\n" +
           allowed.map((a) => `- ${a.citation}${a.note ? ` — ${a.note}` : ""}`).join("\n")
         : "No verified statute citations are available for this state and dispute. Do NOT cite any specific statute or case number — describe the applicable rule in plain words only.");
+  }
+  if (language === "es") {
+    // Write the output in Spanish but keep citation identifiers verbatim so the verification
+    // layer still matches them (citations are language-agnostic tokens).
+    prompt +=
+      "\n\nWrite the ENTIRE output in natural, fluent Spanish (español), in a formal register. " +
+      "Keep every statute or case citation EXACTLY as given in Latin/English characters (do not " +
+      "translate or alter citation identifiers). Keep legal terms accurate.";
   }
 
   const tier = wantPremium && spec.opusUpgrade ? "premium" : spec.tier;

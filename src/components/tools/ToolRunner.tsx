@@ -29,6 +29,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
   const [signature, setSignature] = useState<Signature | null>(null);
   const [consent, setConsent] = useState(false);
   const [useOpus, setUseOpus] = useState(false);
+  const [lang, setLang] = useState<"en" | "es">("en");
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [copied, setCopied] = useState(false);
@@ -86,7 +87,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
       const r = await fetch(`/api/ai/${ui.slug}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ input, consent, tier: useOpus ? "premium" : undefined }),
+        body: JSON.stringify({ input, consent, tier: useOpus ? "premium" : undefined, language: lang }),
       });
       if (r.status === 401) {
         setNotice({ kind: "login", msg: "Create a free account or sign in to generate the full version.", href: "/signup", cta: "Create free account" });
@@ -286,6 +287,25 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                   </p>
                 )}
                 <div className="mt-4 space-y-3">
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className="font-medium text-slate-700 dark:text-slate-300">Language:</span>
+                    <div className="inline-flex overflow-hidden rounded-lg border border-slate-300 dark:border-slate-600">
+                      {([["en", "English"], ["es", "Español"]] as const).map(([v, label]) => (
+                        <button
+                          key={v}
+                          type="button"
+                          onClick={() => setLang(v)}
+                          className={`px-3 py-1.5 text-xs font-semibold transition ${
+                            lang === v
+                              ? "bg-brand-600 text-white"
+                              : "bg-white text-slate-600 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <PerRunConsent onChange={setConsent} />
                   {ui.opusUpgrade && (
                     <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 dark:text-slate-400">

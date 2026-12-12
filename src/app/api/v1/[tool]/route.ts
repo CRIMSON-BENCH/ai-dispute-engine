@@ -29,6 +29,7 @@ export async function POST(
   const body = (await req.json().catch(() => ({}))) as {
     input?: Record<string, string>;
     tier?: string;
+    language?: string;
   };
   const input = body.input ?? {};
   const missing = spec.fields
@@ -39,7 +40,7 @@ export async function POST(
   }
 
   try {
-    const run = await runTool(spec, input, userId, body.tier === "premium");
+    const run = await runTool(spec, input, userId, body.tier === "premium", body.language === "es" ? "es" : "en");
     return NextResponse.json({
       tool: spec.slug,
       text: run.text,
