@@ -113,7 +113,7 @@ export function DisputeFormClient({ dispute }: { dispute: DisputeType }) {
           </div>
           <h2 className="text-xl font-bold">Your letter is ready.</h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Create a free account to download your letter as PDF or DOCX.
+            Create a free account to download your letter and a court-ready PDF packet.
             Your first letter is completely free.
           </p>
           <Link
@@ -140,7 +140,7 @@ export function DisputeFormClient({ dispute }: { dispute: DisputeType }) {
           </div>
           <div className="mt-6 border-t border-slate-200 pt-4 text-center dark:border-slate-700">
             <p className="text-xs text-slate-500">
-              Download as PDF or DOCX after creating your free account
+              Download your letter + court-ready PDF packet after creating your free account
             </p>
           </div>
         </div>
