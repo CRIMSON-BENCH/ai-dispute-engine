@@ -1,8 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Container, Section, Button } from "@crimson-bench/core/ui";
 import { howToLd, faqLd, jsonLdString } from "@crimson-bench/core/seo";
 import { SITE } from "@/lib/site";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
+
+// The defendant toolkit — the wedge competitors miss: they arm the person suing you, not you.
+const DEFENDANT_TOOLS = [
+  {
+    href: "/tools/dispute-response",
+    title: "Draft your response",
+    desc: "A firm, no-admissions reply to a demand or collection letter.",
+  },
+  {
+    href: "/tools/response-predictor",
+    title: "Predict their next move",
+    desc: "Paste what they sent back; see what's likely next and draft your counter.",
+  },
+  {
+    href: "/tools/am-i-screwed",
+    title: "“Am I screwed?” analyzer",
+    desc: "Paste a contract or notice; get a plain-English read on the risky parts.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "How to Respond to a Demand Letter (Without Making It Worse)",
@@ -66,6 +86,31 @@ export default function RespondToDemandLetter() {
             <Button href="/tools/dispute-response" variant="primary">
               Draft my response now →
             </Button>
+          </div>
+
+          {/* Defendant-side front door — the wedge: most tools arm the person suing you, not you. */}
+          <div className="mt-8 rounded-2xl border border-brand-200 bg-brand-50 p-6 dark:border-brand-800 dark:bg-brand-950/30">
+            <p className="text-sm font-semibold text-brand-700 dark:text-brand-300">
+              You&apos;re on defense — and most tools ignore you.
+            </p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Demand-letter generators arm the person coming after you. We help you respond — with
+              verified law, never guesses.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {DEFENDANT_TOOLS.map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-400 dark:border-slate-700 dark:bg-slate-900"
+                >
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
+                    {t.title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t.desc}</p>
+                </Link>
+              ))}
+            </div>
           </div>
 
           <h2 className="mt-12 text-2xl font-bold tracking-tight">The 5 steps</h2>

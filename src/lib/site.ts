@@ -15,6 +15,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: "Disputes", href: "/disputes" },
   { label: "Tools", href: "/tools" },
+  { label: "Respond", href: "/respond-to-demand-letter" },
   { label: "Catalog", href: "/catalog" },
   { label: "Verified", href: "/verified" },
   { label: "Guides", href: "/guides" },
