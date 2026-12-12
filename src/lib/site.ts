@@ -51,6 +51,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Demand letters by state", href: "/demand-letter" },
       { label: "Respond to a letter", href: "/respond-to-demand-letter" },
+      { label: "Check a contract", href: "/am-i-screwed" },
       { label: "How we verify the law", href: "/verified" },
       { label: "Guides", href: "/guides" },
       { label: "Glossary", href: "/glossary" },

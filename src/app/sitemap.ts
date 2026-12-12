@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Flagship: demand-letter hub + defendant wedge + per-state pages (real data)
     { url: `${base}/demand-letter`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/respond-to-demand-letter`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/am-i-screwed`, changeFrequency: "weekly", priority: 0.8 },
     ...STATES.map((s) => ({
       url: `${base}/demand-letter/${s.slug}`,
       changeFrequency: "monthly" as const,

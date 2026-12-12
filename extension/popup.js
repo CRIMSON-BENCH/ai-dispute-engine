@@ -48,7 +48,20 @@ goBtn.addEventListener("click", async () => {
     if (r.status === 401) out.textContent = "Invalid API key.";
     else if (r.status === 402) out.textContent = "Out of tokens — add a plan at aidisputeengine.com/pricing.";
     else if (!r.ok) out.textContent = `Error: ${d.error || r.status}`;
-    else out.textContent = (d.text || "No issues found.") + "\n\n⚖ Not legal advice.";
+    else {
+      let text = d.text || "No issues found.";
+      // Surface the verified-citation proof — we never make up the law.
+      const sources = (d.citations && d.citations.sources) || [];
+      if (sources.length) {
+        text +=
+          "\n\n✅ Verified against real law:\n" +
+          sources.map((s) => `• ${s.citation}${s.label ? " — " + s.label : ""}`).join("\n");
+      }
+      if (d.citations && d.citations.removed && d.citations.removed.length) {
+        text += `\n\n(${d.citations.removed.length} unverifiable citation(s) removed — we never invent law.)`;
+      }
+      out.textContent = text + "\n\n⚖ Verified legal information, not legal advice.";
+    }
   } catch (e) {
     out.textContent = "Something went wrong. Try again.";
   } finally {
