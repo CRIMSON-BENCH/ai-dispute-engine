@@ -3,6 +3,7 @@ import { DISPUTES } from "@/lib/disputes";
 import { STATES } from "@/lib/states";
 import { COMPANIES } from "@/lib/companies";
 import { COMPARISONS } from "@/lib/comparisons";
+import { CATALOG_DISPUTES, sku } from "@/lib/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.aidisputeengine.com";
@@ -22,11 +23,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/glossary`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/templates`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/compare`, changeFrequency: "monthly", priority: 0.7 },
+    // Catalog + done-for-you (v2 Products pass)
+    { url: `${base}/catalog`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/done-for-you`, changeFrequency: "monthly", priority: 0.8 },
     // Functional AI tools (v2)
     { url: `${base}/tools`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/tools/demand-letter`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/dispute-response`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/am-i-screwed`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/evidence-to-demand`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/response-predictor`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tools/escalation-pack`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/tools/small-claims-wizard`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/tools/timeline-builder`, changeFrequency: "weekly", priority: 0.7 },
     // Flagship: demand-letter hub + defendant wedge + per-state pages (real data)
@@ -169,6 +176,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // One canonical catalog product page per dispute type (the letter SKU). Kit/DFY are in-page
+  // upgrades, not separate URLs, so every catalog URL here is unique (SEO-CONTENT-PLAYBOOK §5).
+  const catalogPages: MetadataRoute.Sitemap = CATALOG_DISPUTES.map((d) => ({
+    url: `${base}/catalog/${sku("letter", d.slug)}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   return [
     ...staticPages,
     ...disputePages,
@@ -177,5 +192,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...companyPages,
     ...templatePages,
     ...comparePages,
+    ...catalogPages,
   ];
 }

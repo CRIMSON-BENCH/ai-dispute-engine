@@ -15,6 +15,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: "Disputes", href: "/disputes" },
   { label: "Tools", href: "/tools" },
+  { label: "Catalog", href: "/catalog" },
   { label: "Guides", href: "/guides" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
@@ -26,10 +27,11 @@ export const FOOTER_COLUMNS = [
     title: "Product",
     links: [
       { label: "All disputes", href: "/disputes" },
+      { label: "Catalog", href: "/catalog" },
+      { label: "Done-for-you", href: "/done-for-you" },
       { label: "Pricing", href: "/pricing" },
       { label: "Templates", href: "/templates" },
       { label: "Compare", href: "/compare" },
-      { label: "Reviews", href: "/reviews" },
     ],
   },
   {

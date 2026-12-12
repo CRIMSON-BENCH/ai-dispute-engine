@@ -15,6 +15,7 @@ import {
   productMetadata,
   yearlyFromMonthlyCents,
 } from "@crimson-bench/core/stripe";
+import { allOneOffs, oneOffLookupKey } from "@/lib/catalog";
 
 const APP_ID = "dis";
 const apply = process.argv.includes("--apply");
@@ -87,30 +88,30 @@ async function createPlans() {
   }
 }
 
-// ── One-off demand-letter catalog (state × type × tone) → scales to 10K ──
-const STATES = ["California", "Texas", "New York", "Florida", "Illinois"]; // extend to all 50
-const TYPES = ["security-deposit", "unpaid-invoice", "contractor-breach", "insurance-denial"];
-const TONES = ["firm", "professional", "final"];
-
+// ── One-off catalog: every à-la-carte SKU (dispute × letter/kit/DFY + tools + add-ons) ──
+// Generated from src/lib/catalog.ts so the Stripe catalog and the app's checkout never drift.
 async function createCatalog() {
+  const items = allOneOffs();
   let n = 0;
-  outer: for (const st of STATES) {
-    for (const ty of TYPES) {
-      for (const tone of TONES) {
-        if (n >= limit) break outer;
-        const slug = `${st}-${ty}-${tone}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        const id = catalogId({ appId: APP_ID, family: "letter", slug });
-        await ensureProduct(
-          id,
-          `Demand letter — ${ty.replace(/-/g, " ")} (${st}, ${tone})`,
-          productMetadata({ appId: APP_ID, family: "letter", catalog: "demand-letters", seoSlug: slug, license: "oneoff" }),
-        );
-        await ensurePrice(id, priceLookupKeys(id).monthly.replace(/_m$/, ""), 999);
-        n++;
-      }
-    }
+  for (const p of items) {
+    if (n >= limit) break;
+    await ensureProduct(
+      p.sku,
+      p.name,
+      productMetadata({
+        appId: APP_ID,
+        family: p.kind,
+        catalog: "catalog",
+        seoSlug: p.slug,
+        license: "oneoff",
+      }),
+    );
+    await ensurePrice(p.sku, oneOffLookupKey(p.sku), Math.round(p.priceUsd * 100));
+    n++;
   }
-  console.log(`${apply ? "created" : "would create"} ${n} catalog products (limit ${limit}).`);
+  console.log(
+    `${apply ? "created" : "would create"} ${n} of ${items.length} catalog products (limit ${limit}).`,
+  );
 }
 
 (async () => {

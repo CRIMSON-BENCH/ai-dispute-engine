@@ -315,6 +315,154 @@ Free preview. Unlock the AI version to sort it chronologically, flag gaps and mi
     prompt: (i) =>
       `Build a clean chronological timeline${g(i, "context") ? ` for: ${g(i, "context")}` : ""}.\nEvents (as entered):\n"""${g(i, "events")}"""\n\nSort chronologically, normalize dates, flag any gaps or missing dates to document, and end with a 2-3 sentence narrative summary.`,
   },
+
+  // ── Net-new AI products (owner Products+Catalog pass — all three, in parallel) ──
+
+  "evidence-to-demand": {
+    slug: "evidence-to-demand",
+    title: "Evidence-to-Demand Letter",
+    blurb:
+      "List your receipts, messages, photos, and dates — the AI builds a dated fact timeline and a demand letter grounded in your evidence, with verified citations.",
+    priceUsd: "$12.99",
+    submitLabel: "Build my evidence-backed letter",
+    outputKind: "letter",
+    opusUpgrade: true,
+    feature: "evidence-to-demand",
+    tier: "standard",
+    fields: [
+      { name: "senderName", label: "Your name", type: "text", required: true },
+      { name: "recipientName", label: "Who are you writing to?", type: "text", required: true, placeholder: "Person or company" },
+      { name: "state", label: "Your state", type: "state", required: true },
+      { name: "category", label: "Type of dispute", type: "select", required: true, options: ["Security deposit", "Unpaid invoice", "Contractor / home repair", "Insurance claim", "Consumer / refund", "Property damage", "Other"] },
+      { name: "amount", label: "Amount you're owed", type: "money", required: true },
+      { name: "evidence", label: "Your evidence (one item per line)", type: "textarea", required: true, placeholder: "2024-03-01 — Signed contract, agreed $2,400\n2024-04-10 — Paid deposit $1,200 (receipt #A19)\n2024-05-02 — Texted asking for refund, no reply", help: "Start each line with a date where you can. Dates, amounts, and references make the letter stronger." },
+      { name: "summary", label: "What happened, in your words?", type: "textarea", required: true },
+    ],
+    preview: (i) => {
+      const lines = g(i, "evidence")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const timeline = lines.length
+        ? lines.map((l) => `• ${l}`).join("\n")
+        : "• (add your evidence above, one item per line, starting with a date)";
+      return `${today()}
+
+To: ${g(i, "recipientName", "[Recipient]")}
+Re: Demand for ${g(i, "amount", "[amount]")} — ${g(i, "category", "dispute")}
+
+Evidence timeline (as entered):
+${timeline}
+
+Dear ${g(i, "recipientName", "[Recipient]")},
+
+Based on the record above, I am owed ${g(i, "amount", "[amount]")} in connection with this ${g(i, "category", "dispute").toLowerCase()} in ${g(i, "state", "[state]")}. ${g(i, "summary", "[what happened]")}
+
+I demand payment of ${g(i, "amount", "[amount]")}. If I do not receive payment or a written response, I will pursue the remedies available to me under ${g(i, "state", "[state]")} law.
+
+Sincerely,
+${g(i, "senderName", "[Your name]")}
+
+———
+Free preview. The full version weaves each piece of evidence into a clean dated narrative, cites the specific ${g(i, "state", "your state")} statutes that apply, and formats it ready to send.`;
+    },
+    system:
+      "You draft evidence-grounded demand letters for a self-help legal product. You are not a lawyer and give no legal advice. Build a dated fact timeline STRICTLY from the evidence the user listed — never invent events, dates, amounts, or documents that were not provided. Then write a firm, professional demand letter that references the specific evidence. Cite only the verified statutes provided; never fabricate a citation. Output a short evidence timeline followed by the letter.",
+    prompt: (i) =>
+      `Build an evidence-backed demand letter.\nSender: ${g(i, "senderName")}\nRecipient: ${g(i, "recipientName")}\nState: ${g(i, "state")}\nDispute type: ${g(i, "category")}\nAmount demanded: ${g(i, "amount")}\nEvidence (verbatim, one item per line):\n"""${g(i, "evidence")}"""\nUser's summary: ${g(i, "summary")}\n\nFirst produce a tight dated timeline using only the listed evidence. Then draft a formal demand letter that cites specific evidence items, states the demand and amount, and sets out the consequences under ${g(i, "state")} law.`,
+    allowedCitations: (i) => citationsFor(g(i, "state"), `${g(i, "category")} ${g(i, "summary")}`),
+  },
+
+  "response-predictor": {
+    slug: "response-predictor",
+    title: "Response Predictor",
+    blurb:
+      "Paste the reply you got from the other side. The AI predicts their most likely next move and drafts your counter — so you're never caught flat-footed.",
+    priceUsd: "$14.99",
+    submitLabel: "Predict their move & draft my counter",
+    outputKind: "analysis",
+    opusUpgrade: true,
+    feature: "response-predictor",
+    tier: "standard",
+    fields: [
+      { name: "state", label: "Your state", type: "state", required: true },
+      { name: "posture", label: "Where are you?", type: "select", required: true, options: ["I sent a demand; they replied", "I received a demand; deciding how to answer", "We're mid-negotiation"] },
+      { name: "goal", label: "What's your goal?", type: "select", required: true, options: ["Settle for a fair amount", "Hold firm / full amount", "Escalate (court / regulator)", "Buy time"] },
+      { name: "received", label: "Paste what they sent you", type: "textarea", required: true },
+      { name: "summary", label: "Your side / what you want them to know", type: "textarea", required: true },
+    ],
+    preview: (i) => {
+      const t = g(i, "received").toLowerCase();
+      const signals: string[] = [];
+      const check = (kw: string[], label: string) => {
+        if (kw.some((k) => t.includes(k))) signals.push(label);
+      };
+      check(["without merit", "frivolous", "deny", "dispute"], "Flat denial — they may be testing whether you'll give up.");
+      check(["attorney", "lawyer", "counsel", "litigation"], "Lawyer mentioned — often posturing; ask for it in writing.");
+      check(["offer", "settle", "resolve", "goodwill"], "Settlement signal — there's room to negotiate.");
+      check(["final", "no further", "last"], "“Final” framing — frequently a tactic, not a hard stop.");
+      check(["policy", "cannot", "unable"], "“Policy” wall — push for the specific rule or a supervisor.");
+      const list = signals.length
+        ? signals.map((s) => `• ${s}`).join("\n")
+        : "• No obvious tells in a quick scan — the full analysis reads it line by line.";
+      return `Quick read of their reply (free, keyword-based):
+
+${list}
+
+Your goal: ${g(i, "goal", "respond")}.
+
+———
+Free preview. Unlock the full analysis to get their 2–3 most likely next moves ranked by probability, the signal behind each, and a ready-to-send counter aligned to your goal.`;
+    },
+    system:
+      "You analyze the other side's correspondence in a dispute and predict their likely next moves for a self-help product. You are not a lawyer and give no legal advice. Read the message closely, infer realistic next moves ranked by likelihood with the signal behind each, and draft the user's counter aligned to their stated goal. Be realistic and never guarantee an outcome. Do not fabricate facts or citations.",
+    prompt: (i) =>
+      `Predict the other side's next move and draft a counter.\nState: ${g(i, "state")}\nPosture: ${g(i, "posture")}\nUser's goal: ${g(i, "goal")}\nMessage they sent (verbatim):\n"""${g(i, "received")}"""\nUser's side: ${g(i, "summary")}\n\nGive: (1) their 2–3 most likely next moves ranked by probability, each with the signal that points to it; (2) the single best counter-strategy for the user's goal; (3) a ready-to-send counter message. Be realistic; make no guarantees.`,
+    allowedCitations: (i) => citationsFor(g(i, "state"), g(i, "received")),
+  },
+
+  "escalation-pack": {
+    slug: "escalation-pack",
+    title: "Escalation Pack",
+    blurb:
+      "One guided flow that takes your dispute from first demand → follow-up → small-claims filing packet — sequenced and specific to your state.",
+    priceUsd: "$29.99",
+    submitLabel: "Build my escalation pack",
+    outputKind: "analysis",
+    opusUpgrade: true,
+    feature: "escalation-pack",
+    tier: "standard",
+    fields: [
+      { name: "senderName", label: "Your name", type: "text", required: true },
+      { name: "recipientName", label: "Who's the dispute with?", type: "text", required: true, placeholder: "Person or company" },
+      { name: "state", label: "Your state", type: "state", required: true },
+      { name: "category", label: "Type of dispute", type: "select", required: true, options: ["Security deposit", "Unpaid invoice", "Contractor / home repair", "Insurance claim", "Consumer / refund", "Property damage", "Other"] },
+      { name: "amount", label: "Amount in dispute", type: "money", required: true },
+      { name: "summary", label: "What happened?", type: "textarea", required: true },
+      { name: "deadline", label: "Days to respond at each stage", type: "text", placeholder: "14" },
+    ],
+    preview: (i) =>
+      `Your escalation sequence for ${g(i, "state", "[state]")} (free outline):
+
+STAGE 1 — Demand letter
+  A formal demand for ${g(i, "amount", "[amount]")} with a ${g(i, "deadline", "14")}-day deadline.
+
+STAGE 2 — Follow-up / final notice
+  Sent if Stage 1 is ignored: references the first letter, restates the demand, and states you will file.
+
+STAGE 3 — Small-claims filing packet (${g(i, "state", "your state")})
+  The dollar limit, the right court and forms, how to serve ${g(i, "recipientName", "the other side")}, the fee, and an evidence checklist.
+
+Dispute: ${g(i, "amount", "[amount]")} — ${g(i, "category", "dispute")}.
+
+———
+Free preview. Unlock the full pack to get all three documents written for your facts, with the right ${g(i, "state", "your state")} statutes cited and the exact court, forms, and service rules filled in.`,
+    system:
+      "You build a sequenced escalation packet for a self-help legal product. You are not a lawyer and give no legal advice. Produce three clearly labeled sections: (1) a formal demand letter, (2) a follow-up/final notice to send if the demand is ignored, and (3) a small-claims filing guide for the user's state (dollar limit or say to verify, correct court and forms, service rules, fees, and an evidence checklist). Cite only the verified statutes provided; never fabricate a citation or a court/form name — if unsure of an exact figure, say to verify it with the court.",
+    prompt: (i) =>
+      `Build a 3-stage escalation pack.\nSender: ${g(i, "senderName")}\nOther side: ${g(i, "recipientName")}\nState: ${g(i, "state")}\nDispute type: ${g(i, "category")}\nAmount: ${g(i, "amount")}\nDeadline per stage: ${g(i, "deadline", "14")} days\nFacts: ${g(i, "summary")}\n\nSECTION 1 — Demand letter (ready to send).\nSECTION 2 — Follow-up / final notice (to send if ignored; references the first letter).\nSECTION 3 — Small-claims filing guide for ${g(i, "state")} (limit, court, forms, service, fee, evidence checklist). Label each section clearly.`,
+    allowedCitations: (i) => citationsFor(g(i, "state"), `${g(i, "category")} ${g(i, "summary")}`),
+  },
 };
 
 export const SPEC_SLUGS = Object.keys(SPECS);

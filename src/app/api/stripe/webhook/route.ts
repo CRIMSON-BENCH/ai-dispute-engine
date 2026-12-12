@@ -29,15 +29,27 @@ export async function POST(req: Request) {
         const s = event.data.object as Stripe.Checkout.Session;
         const userId = s.client_reference_id;
         const plan = s.metadata?.plan;
-        const subId =
-          typeof s.subscription === "string" ? s.subscription : s.subscription?.id ?? s.id;
+        const oneoff = s.metadata?.oneoff;
         if (userId && plan) {
+          const subId =
+            typeof s.subscription === "string" ? s.subscription : s.subscription?.id ?? s.id;
           await recordEntitlement({
             userId,
             kind: "plan",
             ref: plan,
             status: "active",
             stripeId: subId,
+          });
+        } else if (userId && oneoff) {
+          // À-la-carte purchase (payment mode): grant a permanent one-off entitlement by SKU.
+          const payId =
+            typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id ?? s.id;
+          await recordEntitlement({
+            userId,
+            kind: "oneoff",
+            ref: oneoff,
+            status: "active",
+            stripeId: payId,
           });
         }
         break;
