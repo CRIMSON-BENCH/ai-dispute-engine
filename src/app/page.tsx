@@ -32,7 +32,7 @@ const STEPS = [
   {
     number: "3",
     title: "Get your letter",
-    description: "Our AI generates a professional demand letter citing the right statutes for your state. Download as PDF or DOCX and send.",
+    description: "Our AI generates a professional demand letter citing the right statutes for your state — with a verified citation report. Download a court-ready PDF packet and send.",
   },
 ];
 
@@ -59,7 +59,7 @@ export default function HomePage() {
               <p className="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
                 Tell our AI what happened — in plain English. Get a professional
                 demand letter that cites the right statutes for your state.
-                Ready in 60 seconds. Starting at $2.
+                Ready in minutes. Your first letter is free; full letters from $12.99.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
@@ -75,7 +75,7 @@ export default function HomePage() {
                   href="/pricing"
                   className="inline-flex items-center justify-center rounded-lg border border-slate-600 px-6 py-3.5 text-base font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
                 >
-                  See pricing — $2/letter
+                  See pricing
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
@@ -89,7 +89,7 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <svg className="h-4 w-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  93% cheaper than competitors
+                  Plans from $9.99/mo
                 </span>
               </div>
             </div>
@@ -138,21 +138,21 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-teal-50 dark:border-slate-800 dark:bg-teal-950/30">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Compare our prices:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">How we compare:</span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Pro $14.99/mo</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">PettyLawsuit: $29</span>
+              <span className="text-slate-500 line-through">DoNotPay ~$36/mo</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Letter $12.99</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">Sue.com: $129</span>
+              <span className="text-slate-500 line-through">Template sites $10–40</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Verified law</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">Attorney: $300+</span>
+              <span className="text-slate-500 line-through">Attorney $300+</span>
             </span>
           </div>
         </div>
@@ -380,7 +380,7 @@ export default function HomePage() {
                 6 letters. 30 days. Total pressure.
               </h2>
               <p className="mt-4 text-slate-600 dark:text-slate-400">
-                PettyLawsuit charges $49 for their &ldquo;Go Full Petty&rdquo; package. Ours is $25 — and includes more letters.
+                Six escalating letters over 30 days for $25 — a fraction of a single hour with a lawyer, and every citation is verified.
               </p>
               <Link
                 href="/tools/full-fight"
@@ -409,7 +409,7 @@ export default function HomePage() {
               </div>
               <div className="mt-4 text-center">
                 <span className="text-2xl font-bold text-amber-600">$25</span>
-                <span className="ml-2 text-sm text-slate-400 line-through">$49 at PettyLawsuit</span>
+                <span className="ml-2 text-sm text-slate-400 line-through">$300+ with a lawyer</span>
               </div>
             </div>
           </div>
@@ -504,7 +504,7 @@ export default function HomePage() {
               href="/pricing"
               className="text-sm font-medium text-slate-400 underline underline-offset-4 transition hover:text-white"
             >
-              See pricing — 93% cheaper than competitors
+              See pricing &amp; plans
             </Link>
           </div>
         </div>
