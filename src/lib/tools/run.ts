@@ -6,6 +6,8 @@ export interface CitationMeta {
   verified: string[];
   removed: string[];
   allVerified: boolean;
+  /** ISO timestamp the citations were checked against source — stamped on the Citation Report. */
+  checkedAt: string;
   sources: { label: string; citation: string; url?: string; note?: string }[];
 }
 
@@ -56,6 +58,7 @@ export async function runTool(
       verified: v.verified,
       removed: v.removed,
       allVerified: v.allVerified,
+      checkedAt: new Date().toISOString(),
       sources: allowed.map((a) => ({ label: a.label, citation: a.citation, url: a.url, note: a.note })),
     };
   }
