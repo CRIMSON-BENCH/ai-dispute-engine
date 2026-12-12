@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@crimson-bench/core/auth";
 import { checkout, stripeConfigured } from "@/lib/stripe";
-import { oneOffBySku, oneOffLookupKey } from "@/lib/catalog";
+import { oneOffBySku, checkoutPriceKey } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +30,9 @@ export async function POST(req: Request) {
   try {
     const session = await checkout({
       mode: "payment",
-      lookupKey: oneOffLookupKey(product.sku),
+      // CANON: charge the shared family/tool/add-on tier price — the specific SKU is recorded
+      // in metadata (and our DB on the webhook), never as a per-SKU Stripe product.
+      lookupKey: checkoutPriceKey(product),
       successUrl: `${SITE.url}${product.href}?purchase=success`,
       cancelUrl: `${SITE.url}${product.href}?purchase=cancel`,
       clientReferenceId: userId,

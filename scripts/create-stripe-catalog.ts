@@ -15,7 +15,7 @@ import {
   productMetadata,
   yearlyFromMonthlyCents,
 } from "@crimson-bench/core/stripe";
-import { allOneOffs, oneOffLookupKey } from "@/lib/catalog";
+import { tierPrices, oneOffLookupKey } from "@/lib/catalog";
 
 const APP_ID = "dis";
 const apply = process.argv.includes("--apply");
@@ -88,29 +88,32 @@ async function createPlans() {
   }
 }
 
-// ── One-off catalog: every à-la-carte SKU (dispute × letter/kit/DFY + tools + add-ons) ──
-// Generated from src/lib/catalog.ts so the Stripe catalog and the app's checkout never drift.
+// ── One-off price TIERS (CANON) ──────────────────────────────────────────────
+// Stripe holds only a SMALL fixed set of prices — family tiers (letter/kit/DFY), one per AI
+// tool, and purchasable add-ons — dozens total, NOT a product per dispute SKU. The ~88 dispute
+// × family SKUs map to these tiers at checkout; the specific SKU is recorded in our DB +
+// Checkout Session metadata (see /api/checkout/oneoff + the Stripe webhook), never in Stripe.
 async function createCatalog() {
-  const items = allOneOffs();
+  const tiers = tierPrices();
   let n = 0;
-  for (const p of items) {
+  for (const t of tiers) {
     if (n >= limit) break;
     await ensureProduct(
-      p.sku,
-      p.name,
+      t.id,
+      `AI Dispute Engine — ${t.label}`,
       productMetadata({
         appId: APP_ID,
-        family: p.kind,
+        family: t.family,
         catalog: "catalog",
-        seoSlug: p.slug,
+        seoSlug: t.slug,
         license: "oneoff",
       }),
     );
-    await ensurePrice(p.sku, oneOffLookupKey(p.sku), Math.round(p.priceUsd * 100));
+    await ensurePrice(t.id, oneOffLookupKey(t.id), Math.round(t.priceUsd * 100));
     n++;
   }
   console.log(
-    `${apply ? "created" : "would create"} ${n} of ${items.length} catalog products (limit ${limit}).`,
+    `${apply ? "created" : "would create"} ${n} fixed price tiers (dispute SKUs map to these; limit ${limit}).`,
   );
 }
 

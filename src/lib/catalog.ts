@@ -308,7 +308,11 @@ export interface OneOff {
   href: string;
 }
 
-/** Every à-la-carte SKU the checkout route can resolve and the catalog script can create. */
+/**
+ * Every à-la-carte SKU — the LOGICAL catalog identity recorded in our DB + Checkout metadata.
+ * These are NOT Stripe products: prices come from tierPrices(), and checkoutPriceKey() maps each
+ * SKU to its shared Stripe price. The checkout route resolves a SKU here; the script creates tiers.
+ */
 export function allOneOffs(): OneOff[] {
   const out: OneOff[] = [];
 
@@ -382,6 +386,67 @@ export function oneOffBySku(id: string): OneOff | undefined {
   return allOneOffs().find((o) => o.sku === id);
 }
 
+// ── Stripe price tiers (CANON) ───────────────────────────────────────────────
+// Stripe holds only a SMALL fixed set of prices — never a product per dispute SKU (Stripe is
+// not a catalog DB and can't hold 100K+ products). Every dispute × letter/kit/DFY SKU in
+// allOneOffs() maps to ONE of the family tier prices below; the specific SKU purchased is
+// recorded in OUR DB (entitlements) + the Checkout Session metadata, not as a Stripe product.
+// Tools and purchasable add-ons are each a single price (a small fixed set, not per dispute).
+// Subscriptions live in plans.ts; token packs, if any, are a wallet concern created elsewhere.
+export interface PriceTier {
+  id: string; // Stripe product id (dis_{family}_{slug})
+  family: string;
+  slug: string;
+  label: string;
+  priceUsd: number;
+}
+
+/** The complete fixed set of one-off Stripe prices (dozens total) the catalog script creates. */
+export function tierPrices(): PriceTier[] {
+  const tiers: PriceTier[] = [];
+  // One price per product family — every dispute letter/kit/DFY SKU maps here.
+  for (const f of FAMILIES) {
+    tiers.push({
+      id: sku("tier", f.family),
+      family: "tier",
+      slug: f.family,
+      label: `${f.label} (one-off)`,
+      priceUsd: f.priceUsd,
+    });
+  }
+  // One price per AI tool (small fixed set, distinct prices).
+  for (const slug of SPEC_SLUGS) {
+    const s = SPECS[slug];
+    tiers.push({
+      id: sku("tool", slug),
+      family: "tool",
+      slug,
+      label: s.title,
+      priceUsd: Number(s.priceUsd.replace(/[^0-9.]/g, "")) || 9.99,
+    });
+  }
+  // One price per purchasable add-on (skip referral + toggle-only).
+  for (const a of ADDONS) {
+    if (a.referral || a.viaToggle) continue;
+    tiers.push({ id: sku("addon", a.slug), family: "addon", slug: a.slug, label: a.name, priceUsd: a.priceUsd });
+  }
+  return tiers;
+}
+
+/**
+ * The Stripe price lookup_key a catalog SKU actually checks out at — CANON: the shared family
+ * tier price, NOT a per-SKU price. Dispute letter/kit/DFY → the family tier; tools and add-ons
+ * → their own single price. The specific SKU travels in Checkout metadata + our DB, never Stripe.
+ */
+export function checkoutPriceKey(o: OneOff): string {
+  if (o.kind === "letter" || o.kind === "kit" || o.kind === "dfy") {
+    return oneOffLookupKey(sku("tier", o.kind));
+  }
+  if (o.kind === "tool") return oneOffLookupKey(sku("tool", o.slug));
+  if (o.kind === "addon") return oneOffLookupKey(sku("addon", o.slug));
+  return oneOffLookupKey(sku("tier", "letter"));
+}
+
 /** Catalog grouped by dispute category, for the /catalog index page. */
 export function catalogByCategory(): { category: string; disputes: CatalogDispute[] }[] {
   const map = new Map<string, CatalogDispute[]>();
@@ -398,6 +463,8 @@ export const CATALOG_STATS = {
   disputeTypes: CATALOG_DISPUTES.length,
   families: FAMILIES.length,
   tools: SPEC_SLUGS.length,
-  // dispute×family + tools + purchasable add-ons
+  // Logical SKUs (DB identities): dispute×family + tools + purchasable add-ons.
   oneOffSkus: allOneOffs().length,
+  // Fixed Stripe prices actually created (CANON: dozens, not per-SKU).
+  priceTiers: tierPrices().length,
 };
