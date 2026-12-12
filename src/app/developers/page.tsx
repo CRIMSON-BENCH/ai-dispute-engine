@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container, Section, Button } from "@crimson-bench/core/ui";
 import { SITE } from "@/lib/site";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
+import { ApiKeysPanel } from "@/components/developers/ApiKeysPanel";
 
 export const metadata: Metadata = {
   title: "Developers — API, MCP Server & Plugins",
@@ -60,6 +61,13 @@ export default function DevelopersPage() {
         <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100">
           Authorization: Bearer ade_YOUR_KEY
         </pre>
+
+        <h2 className="mt-12 text-2xl font-bold tracking-tight">Your API keys</h2>
+        <p className="mt-2 max-w-3xl text-slate-600 dark:text-slate-400">
+          Generate a key, then use it with the REST API below, the MCP server, or the Chrome
+          extension. Keys meter against your token wallet; revoke any key instantly.
+        </p>
+        <ApiKeysPanel />
 
         <h2 className="mt-12 text-2xl font-bold tracking-tight">Endpoints</h2>
         <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
