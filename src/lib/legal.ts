@@ -5,17 +5,17 @@ export { LEGAL_VERSION };
 export type { LegalPage };
 
 /**
- * UPL rider — the heaviest-risk protective terms (BUILD-SPEC §6.7).
- * These are the product's OWN operative, user-facing legal clauses that shield the
+ * UPL EXTRA riders — the app's own operative, user-facing legal clauses that shield the
  * business (CLAUDE.md explicitly carves these out — they are REQUIRED, not the
- * reviewer/"get this reviewed" hedge the house style removes). They are appended to the
- * shared Terms via @crimson-bench/core/legal getLegalPages({ riders }).
+ * reviewer/"get this reviewed" hedge the house style removes).
+ *
+ * The CANONICAL "not a law firm / no legal advice / no outcome guarantee" rider now comes from
+ * the shared source — getLegalPages({ appId: "dis" }) pulls APP_RIDERS.dis, which stays in step
+ * with the email footer disclaimers in @crimson-bench/core/email. These extras are appended
+ * AFTER it and cover ground the canonical rider doesn't (deadline-verification detail, the
+ * attorney-referral relationship, and self-help-only / anti-UPL licensing).
  */
 export const UPL_RIDERS: { heading: string; body: string }[] = [
-  {
-    heading: "Not a law firm; no legal advice",
-    body: `${SITE.appName} is self-help software, not a law firm, and is not a substitute for a licensed attorney. We do not provide legal advice, legal opinions, or legal representation, and no attorney-client relationship is created by your use of the Service. The letters, calculators, analyses, and information the Service produces are self-help materials that you prepare yourself using our software; you choose the inputs and decide whether and how to use the output. Your communications with the Service are not protected by the attorney-client privilege.`,
-  },
   {
     heading: "No outcome guarantee; verify deadlines",
     body: `Laws, statutes of limitation, filing deadlines, and court procedures vary by state and change over time, and every matter is different. We do not guarantee any particular result, that a letter or filing will be accepted or effective, or that any deadline, statute, or amount shown applies to your specific situation. For advice about your matter — and for anything complex, high-value, time-sensitive, or involving a court deadline — consult a licensed attorney in your jurisdiction before you act.`,
@@ -37,6 +37,9 @@ export function legalPages(): LegalPage[] {
     domain: SITE.domain,
     contactEmail: SITE.contactEmail,
     governingLaw: "the State of Delaware, United States",
+    // Delaware master Terms + the canonical "dis" UPL rider (not a law firm / no outcome
+    // guarantee), single-sourced from APP_RIDERS.dis; our extras are appended after it.
+    appId: "dis",
     riders: UPL_RIDERS,
   });
 }

@@ -20,11 +20,16 @@ export async function recordConsent(input: {
   ip?: string;
   userAgent?: string;
 }): Promise<{ firstSignup: boolean }> {
+  // Version + server timestamp are single-sourced from @crimson-bench/core/legal (0.3.1). The
+  // shared record's `context` is signup|purchase; our DB `scope` column keeps the finer
+  // signup|tool|purchase grain. For a purchase, bind the acknowledgement to its plan/sku ref.
   const rec = buildConsentRecord({
     userId: input.userId,
     ip: input.ip,
     userAgent: input.userAgent,
     appId: SITE.appId,
+    context: input.scope === "purchase" ? "purchase" : "signup",
+    ref: input.scope === "purchase" ? input.feature : undefined,
   });
   if (!hasDb()) return { firstSignup: false };
   let firstSignup = false;
