@@ -9,6 +9,9 @@ export type ConsentScope = "signup" | "tool";
  * (BUILD-SPEC §3.6). "signup" is captured once per user when they land post-signup;
  * "tool" is the per-run acknowledgment before each AI legal output (owner's choice).
  * Idempotent per (user, version, scope, feature). No-ops cleanly when the DB is unset.
+ *
+ * Returns { firstSignup } — true only the first time a user records ANY signup consent, so the
+ * caller can fire the one-time account-welcome email without a separate "welcomed" flag.
  */
 export async function recordConsent(input: {
   userId: string;
@@ -16,14 +19,22 @@ export async function recordConsent(input: {
   feature?: string;
   ip?: string;
   userAgent?: string;
-}): Promise<void> {
+}): Promise<{ firstSignup: boolean }> {
   const rec = buildConsentRecord({
     userId: input.userId,
     ip: input.ip,
     userAgent: input.userAgent,
     appId: SITE.appId,
   });
-  if (!hasDb()) return;
+  if (!hasDb()) return { firstSignup: false };
+  let firstSignup = false;
+  if (input.scope === "signup") {
+    const prior = await query<{ one: number }>(
+      `SELECT 1 AS one FROM legal_consents WHERE user_id = $1 AND scope = 'signup' LIMIT 1`,
+      [rec.userId],
+    );
+    firstSignup = prior.length === 0;
+  }
   await query(
     `INSERT INTO legal_consents (user_id, version, scope, feature, accepted_at, ip, user_agent, app_id)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
@@ -39,6 +50,7 @@ export async function recordConsent(input: {
       rec.appId ?? SITE.appId,
     ],
   );
+  return { firstSignup };
 }
 
 // Minimal matter/document scaffolds — the Features lane (vault, generators) builds on these.
