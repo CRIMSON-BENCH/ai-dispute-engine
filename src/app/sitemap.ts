@@ -146,14 +146,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // 1,938 state × dispute guide pages
-  const stateDisputePages: MetadataRoute.Sitemap = STATES.flatMap((s) =>
-    DISPUTES.map((d) => ({
-      url: `${base}/guides/${s.slug}/${d.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }))
-  );
+  // guides/[state]/[dispute] (1,938) are intentionally EXCLUDED from the sitemap.
+  // Per SEO-CONTENT-PLAYBOOK §5/§8 they are noindex: within a state, every dispute variant
+  // shares the same statute/court/fee/limit data and differs only by the dispute noun + an
+  // often-identical checklist (near-duplicate of /guides/[state] × /disputes/[slug]). Only
+  // indexable pages belong here. Re-index under an approved cluster — see SEO-CLUSTER-PLAN.md.
 
   // 100+ "How to sue [company]" pages
   const companyPages: MetadataRoute.Sitemap = COMPANIES.map((c) => ({
@@ -188,7 +185,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages,
     ...disputePages,
     ...stateGuidePages,
-    ...stateDisputePages,
     ...companyPages,
     ...templatePages,
     ...comparePages,
