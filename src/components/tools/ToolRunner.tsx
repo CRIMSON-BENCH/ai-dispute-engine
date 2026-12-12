@@ -11,6 +11,7 @@ import { AttorneyReviewUpsell } from "@/components/legal/AttorneyReviewUpsell";
 import { CitationReport, type CitationReportMeta } from "@/components/legal/CitationReport";
 import { PacketButton } from "@/components/legal/PacketButton";
 import { CertifiedMailPanel } from "@/components/legal/CertifiedMailPanel";
+import { DeadlineTimeline } from "@/components/legal/DeadlineTimeline";
 import { SITE } from "@/lib/site";
 
 type Phase = "form" | "preview" | "result";
@@ -221,6 +222,10 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                   removedCount: citations?.removed.length ?? 0,
                 }}
               />
+            )}
+
+            {phase === "result" && (
+              <DeadlineTimeline state={input.state} category={input.category} title={ui.title} />
             )}
 
             {phase === "result" && <CertifiedMailPanel letter={result} title={ui.title} />}
