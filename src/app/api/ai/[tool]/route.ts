@@ -53,16 +53,20 @@ export async function POST(
     const run = await runTool(spec, input, userId, body.tier === "premium");
 
     // Best-effort save to the secure vault (private Blob + DB). Never blocks the response.
-    let vaultUrl: string | null = null;
+    // The raw blob URL NEVER leaves the server — the client gets an opaque document id and the
+    // gated reader path, so a purchased letter is re-downloadable only through the owner check.
+    let vaultDocId: string | null = null;
     try {
       const blob = await storePrivateDocument(
         `${userId}/${spec.slug}-${Date.now()}.txt`,
         run.text,
         "text/plain",
       );
-      vaultUrl = blob?.url ?? null;
-      const matterId = await createMatter(userId, spec.feature, spec.title);
-      if (matterId && vaultUrl) await saveDocument(matterId, vaultUrl, spec.title);
+      const blobUrl = blob?.url ?? null;
+      if (blobUrl) {
+        const matterId = await createMatter(userId, spec.feature, spec.title);
+        if (matterId) vaultDocId = await saveDocument(matterId, blobUrl, spec.title);
+      }
     } catch {
       /* vault is optional; the output still returns */
     }
@@ -71,7 +75,8 @@ export async function POST(
       text: run.text,
       ref: run.ref,
       tokensCharged: run.tokensCharged,
-      vaultUrl,
+      vaultDocId,
+      vaultPath: vaultDocId ? `/api/vault/${vaultDocId}` : null,
       citationMeta: run.citationMeta,
     });
   } catch (e) {

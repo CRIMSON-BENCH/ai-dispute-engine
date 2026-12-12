@@ -24,7 +24,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
   const [preview, setPreview] = useState("");
   const [result, setResult] = useState("");
   const [citations, setCitations] = useState<CitationMeta>(null);
-  const [vaultUrl, setVaultUrl] = useState<string | null>(null);
+  const [vaultPath, setVaultPath] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
   const [useOpus, setUseOpus] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -92,7 +92,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
       const d = await r.json();
       setResult(d.text ?? "");
       setCitations(d.citationMeta ?? null);
-      setVaultUrl(d.vaultUrl ?? null);
+      setVaultPath(d.vaultPath ?? null);
       setPhase("result");
     } catch {
       setNotice({ kind: "error", msg: "Generation failed. Please try again." });
@@ -252,7 +252,19 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
 
             {phase === "result" && (
               <p className="text-sm text-slate-500">
-                Saved to your {vaultUrl ? <Link href="/vault" className="text-brand-700 underline dark:text-brand-400">document vault</Link> : "account"}.
+                Saved to your{" "}
+                <Link href="/vault" className="text-brand-700 underline dark:text-brand-400">
+                  document vault
+                </Link>
+                .
+                {vaultPath && (
+                  <>
+                    {" · "}
+                    <a href={vaultPath} className="text-brand-700 underline dark:text-brand-400">
+                      Download
+                    </a>
+                  </>
+                )}
               </p>
             )}
 
