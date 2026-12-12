@@ -7,8 +7,24 @@ import { runTool } from "@/lib/tools/run";
 
 // Public REST API (BUILD-SPEC §3.9). Same tool engine, verification, and metering as the app;
 // authenticated by an API key instead of a session. POST /api/v1/{tool} with { input, tier? }.
+// CORS is open (the key is the credential), so browser apps + the Chrome extension can call it.
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+
+const CORS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "authorization, content-type",
+  "Access-Control-Max-Age": "86400",
+};
+
+function json(body: unknown, status = 200) {
+  return NextResponse.json(body, { status, headers: CORS });
+}
+
+export function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS });
+}
 
 export async function POST(
   req: Request,
@@ -16,14 +32,11 @@ export async function POST(
 ) {
   const { tool } = await params;
   const spec = getSpec(tool);
-  if (!spec) return NextResponse.json({ error: "unknown_tool" }, { status: 404 });
+  if (!spec) return json({ error: "unknown_tool" }, 404);
 
   const userId = await userIdForApiKey(req);
   if (!userId) {
-    return NextResponse.json(
-      { error: "invalid_api_key", hint: "Send 'Authorization: Bearer ade_...'" },
-      { status: 401 },
-    );
+    return json({ error: "invalid_api_key", hint: "Send 'Authorization: Bearer ade_...'" }, 401);
   }
 
   const body = (await req.json().catch(() => ({}))) as {
@@ -36,12 +49,12 @@ export async function POST(
     .filter((f) => f.required && !(input[f.name] ?? "").trim())
     .map((f) => f.name);
   if (missing.length) {
-    return NextResponse.json({ error: "missing_fields", fields: missing }, { status: 400 });
+    return json({ error: "missing_fields", fields: missing }, 400);
   }
 
   try {
     const run = await runTool(spec, input, userId, body.tier === "premium", body.language === "es" ? "es" : "en");
-    return NextResponse.json({
+    return json({
       tool: spec.slug,
       text: run.text,
       citations: run.citationMeta,
@@ -50,15 +63,12 @@ export async function POST(
     });
   } catch (e) {
     if (e instanceof InsufficientTokensError) {
-      return NextResponse.json(
-        { error: "insufficient_tokens", balance: e.balance, needed: e.needed },
-        { status: 402 },
-      );
+      return json({ error: "insufficient_tokens", balance: e.balance, needed: e.needed }, 402);
     }
     if (e instanceof AiNotConfiguredError || e instanceof WalletNotConfiguredError) {
-      return NextResponse.json({ error: "ai_unavailable" }, { status: 503 });
+      return json({ error: "ai_unavailable" }, 503);
     }
     console.error("api v1 run failed", e);
-    return NextResponse.json({ error: "run_failed" }, { status: 500 });
+    return json({ error: "run_failed" }, 500);
   }
 }
