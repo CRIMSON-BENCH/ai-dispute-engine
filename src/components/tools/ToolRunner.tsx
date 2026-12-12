@@ -9,6 +9,8 @@ import { StateUplNotice } from "@/components/legal/StateUplNotice";
 import { PerRunConsent } from "@/components/legal/PerRunConsent";
 import { AttorneyReviewUpsell } from "@/components/legal/AttorneyReviewUpsell";
 import { CitationReport, type CitationReportMeta } from "@/components/legal/CitationReport";
+import { PacketButton } from "@/components/legal/PacketButton";
+import { SITE } from "@/lib/site";
 
 type Phase = "form" | "preview" | "result";
 type Notice = { kind: string; msg: string; href?: string; cta?: string } | null;
@@ -203,6 +205,22 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                 <StateUplNotice state={input.state} className="mt-3" />
               )}
             </div>
+
+            {phase === "result" && (
+              <PacketButton
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand-300 bg-white px-4 py-2.5 text-sm font-semibold text-brand-700 transition hover:border-brand-400 hover:bg-brand-50 dark:border-brand-700 dark:bg-slate-900 dark:text-brand-300"
+                data={{
+                  appName: SITE.appName,
+                  siteUrl: SITE.url,
+                  title: ui.title,
+                  letter: result,
+                  state: (input.state ?? "").trim() || undefined,
+                  checkedAt: citations?.checkedAt,
+                  sources: citations?.sources ?? [],
+                  removedCount: citations?.removed.length ?? 0,
+                }}
+              />
+            )}
 
             {phase === "result" && <AttorneyReviewUpsell matter={ui.title.toLowerCase()} />}
 
