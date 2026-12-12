@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 
 /**
@@ -22,6 +23,8 @@ export function BuyButton({
   async function buy() {
     setNotice(null);
     setLoading(true);
+    // Conversion funnel: checkout started (one-off).
+    track("checkout_started", { kind: "oneoff", sku });
     try {
       const r = await fetch("/api/checkout/oneoff", {
         method: "POST",

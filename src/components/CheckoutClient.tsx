@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { track } from "@vercel/analytics";
 import Link from "next/link";
 
 type State = "loading" | "login" | "unavailable" | "error";
@@ -16,6 +17,8 @@ export function CheckoutClient() {
     let cancelled = false;
     (async () => {
       try {
+        // Conversion funnel: checkout started (subscription).
+        track("checkout_started", { kind: "subscription", plan, cadence });
         const r = await fetch("/api/checkout", {
           method: "POST",
           headers: { "content-type": "application/json" },
