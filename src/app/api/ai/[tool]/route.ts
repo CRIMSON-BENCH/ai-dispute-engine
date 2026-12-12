@@ -30,6 +30,7 @@ export async function POST(
     input?: Record<string, string>;
     tier?: string;
     consent?: boolean;
+    language?: string;
   };
 
   // Per-run consent is required before any AI legal output (owner's SET 3).
@@ -50,7 +51,7 @@ export async function POST(
   await recordConsent({ userId, scope: "tool", feature: spec.feature, ip, userAgent });
 
   try {
-    const run = await runTool(spec, input, userId, body.tier === "premium");
+    const run = await runTool(spec, input, userId, body.tier === "premium", body.language === "es" ? "es" : "en");
 
     // Best-effort save to the secure vault (private Blob + DB). Never blocks the response.
     // The raw blob URL NEVER leaves the server — the client gets an opaque document id and the
