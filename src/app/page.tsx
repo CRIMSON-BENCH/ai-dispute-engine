@@ -2,6 +2,8 @@ import Link from "next/link";
 import { DISPUTES, CATEGORIES } from "@/lib/disputes";
 import { DisputeCard } from "@/components/DisputeCard";
 import { TestimonialCard } from "@/components/TestimonialCard";
+import { DemoVideo } from "@/components/home/DemoVideo";
+import { HomeTools } from "@/components/home/HomeTools";
 
 const FEATURED_SLUGS = [
   "security-deposit",
@@ -30,7 +32,7 @@ const STEPS = [
   {
     number: "3",
     title: "Get your letter",
-    description: "Our AI generates a professional demand letter citing the right statutes for your state. Download as PDF or DOCX and send.",
+    description: "Our AI generates a professional demand letter citing the right statutes for your state — with a verified citation report. Download a court-ready PDF packet and send.",
   },
 ];
 
@@ -57,7 +59,7 @@ export default function HomePage() {
               <p className="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
                 Tell our AI what happened — in plain English. Get a professional
                 demand letter that cites the right statutes for your state.
-                Ready in 60 seconds. Starting at $2.
+                Ready in minutes. Your first letter is free; full letters from $12.99.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
@@ -73,7 +75,7 @@ export default function HomePage() {
                   href="/pricing"
                   className="inline-flex items-center justify-center rounded-lg border border-slate-600 px-6 py-3.5 text-base font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
                 >
-                  See pricing — $2/letter
+                  See pricing
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
@@ -87,7 +89,7 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <svg className="h-4 w-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  93% cheaper than competitors
+                  Plans from $9.99/mo
                 </span>
               </div>
             </div>
@@ -136,21 +138,21 @@ export default function HomePage() {
       <section className="border-b border-slate-200 bg-teal-50 dark:border-slate-800 dark:bg-teal-950/30">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Compare our prices:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">How we compare:</span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Pro $14.99/mo</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">PettyLawsuit: $29</span>
+              <span className="text-slate-500 line-through">DoNotPay ~$36/mo</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Letter $12.99</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">Sue.com: $129</span>
+              <span className="text-slate-500 line-through">Template sites $10–40</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className="font-bold text-teal-600 dark:text-teal-400">Us: $2</span>
+              <span className="font-bold text-teal-600 dark:text-teal-400">Verified law</span>
               <span className="text-slate-400">vs</span>
-              <span className="text-slate-500 line-through">Attorney: $300+</span>
+              <span className="text-slate-500 line-through">Attorney $300+</span>
             </span>
           </div>
         </div>
@@ -175,7 +177,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Verified-Citation wedge — the differentiator: we never make up the law */}
+      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-400">
+                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Verified-Citation Standard
+              </p>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+                We never make up the law.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                Every statute in your letter is checked against a real source before you see it. If
+                we can&apos;t verify a citation, we remove it and state the rule in plain words — we
+                never invent one. Other AI legal tools have been penalized by regulators for
+                overstating what they can do. We built the opposite.
+              </p>
+              <Link
+                href="/verified"
+                className="mt-6 inline-flex items-center font-semibold text-teal-600 transition hover:text-teal-500 dark:text-teal-400"
+              >
+                See how verification works
+                <svg className="ml-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-green-200 bg-green-50 p-6 dark:border-green-900 dark:bg-green-950/30">
+              <p className="text-sm font-semibold text-green-800 dark:text-green-300">
+                Every letter ships with a Verified Citation Report
+              </p>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Each statute checked against its official source",
+                  "Unverifiable citations removed — never guessed",
+                  "Sources you can click, with the date checked",
+                ].map((line) => (
+                  <li key={line} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
+      {/* Demo video + functional tools (Look lane) */}
+      <DemoVideo />
+      <HomeTools />
+
       <section id="how" className="bg-white dark:bg-slate-950">
         <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="text-center">
@@ -198,6 +251,49 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Defendant-side front door — the wedge: competitors are plaintiff-only */}
+      <section className="border-t border-slate-200 bg-slate-950 text-white dark:border-slate-800">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold text-teal-400">Got a demand letter — or got sued?</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                You&apos;re on defense. Most tools ignore you.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-300">
+                Demand-letter generators arm the person coming after you. We help you
+                <strong className="text-white"> respond</strong> — a firm, no-admissions reply,
+                a read on what they&apos;ll do next, and a plain-English risk check, all grounded in
+                verified law.
+              </p>
+              <Link
+                href="/respond-to-demand-letter"
+                className="mt-6 inline-flex items-center rounded-lg bg-teal-600 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-teal-500"
+              >
+                Respond to a letter
+                <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </Link>
+            </div>
+            <div className="grid gap-3">
+              {[
+                { href: "/tools/dispute-response", title: "Draft your response", desc: "No-admissions reply to a demand or collection letter." },
+                { href: "/tools/response-predictor", title: "Predict their next move", desc: "See what's likely next — and draft your counter." },
+                { href: "/tools/am-i-screwed", title: "“Am I screwed?” analyzer", desc: "Paste a contract or notice; get a risk read." },
+              ].map((t) => (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  className="group rounded-xl border border-slate-700/60 bg-slate-900/60 p-4 transition hover:border-teal-500/60"
+                >
+                  <p className="text-sm font-semibold text-white group-hover:text-teal-400">{t.title}</p>
+                  <p className="mt-1 text-xs text-slate-400">{t.desc}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -284,7 +380,7 @@ export default function HomePage() {
                 6 letters. 30 days. Total pressure.
               </h2>
               <p className="mt-4 text-slate-600 dark:text-slate-400">
-                PettyLawsuit charges $49 for their &ldquo;Go Full Petty&rdquo; package. Ours is $25 — and includes more letters.
+                Six escalating letters over 30 days for $25 — a fraction of a single hour with a lawyer, and every citation is verified.
               </p>
               <Link
                 href="/tools/full-fight"
@@ -313,7 +409,7 @@ export default function HomePage() {
               </div>
               <div className="mt-4 text-center">
                 <span className="text-2xl font-bold text-amber-600">$25</span>
-                <span className="ml-2 text-sm text-slate-400 line-through">$49 at PettyLawsuit</span>
+                <span className="ml-2 text-sm text-slate-400 line-through">$300+ with a lawyer</span>
               </div>
             </div>
           </div>
@@ -408,7 +504,7 @@ export default function HomePage() {
               href="/pricing"
               className="text-sm font-medium text-slate-400 underline underline-offset-4 transition hover:text-white"
             >
-              See pricing — 93% cheaper than competitors
+              See pricing &amp; plans
             </Link>
           </div>
         </div>

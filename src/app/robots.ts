@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/login", "/signup"],
+      disallow: ["/api/", "/login", "/signup", "/account", "/dashboard", "/vault"],
     },
     sitemap: "https://www.aidisputeengine.com/sitemap.xml",
   };

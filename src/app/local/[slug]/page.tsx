@@ -433,6 +433,15 @@ export async function generateMetadata({
     description,
     openGraph: { title, description, type: "website" },
     alternates: { canonical: `/local/${slug}` },
+    // SEO §5 anti-thin gate: these city/county pages share all their legal
+    // substance (statute, checklist, timeline, FAQ) with every other city in
+    // the same state for the same dispute — they differ only by the city name,
+    // which fails §5 (no unique per-page data point; >80% similar to siblings).
+    // Held as noindex,follow until each page carries a genuinely unique
+    // per-city data point (real local court, county filing fee, local
+    // ordinance) under an owner-approved cluster (§9). follow:true keeps crawl
+    // and link equity flowing to the indexable state hubs this page links to.
+    robots: { index: false, follow: true },
   };
 }
 

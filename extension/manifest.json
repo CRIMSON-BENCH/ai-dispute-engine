@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Am I Screwed? — Contract Analyzer",
+  "version": "1.0.0",
+  "description": "Spot the risky clauses in any contract, lease, or agreement on any web page. Self-help software, not legal advice.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.aidisputeengine.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Am I Screwed?"
+  }
+}

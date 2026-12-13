@@ -1,0 +1,8 @@
+{
+  "name": "ai-dispute-engine",
+  "version": "1.0.0",
+  "description": "Generate demand letters, dispute responses, settlement estimates, and contract analysis with verified citations — never hallucinated law. Self-help legal software, not a law firm.",
+  "author": { "name": "Crimson Bench", "url": "https://www.aidisputeengine.com" },
+  "homepage": "https://www.aidisputeengine.com/developers",
+  "keywords": ["legal", "demand-letter", "dispute", "small-claims", "self-help"]
+}

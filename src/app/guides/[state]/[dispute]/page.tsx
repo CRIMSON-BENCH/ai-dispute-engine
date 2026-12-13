@@ -31,6 +31,15 @@ export async function generateMetadata({
   return {
     title: `${dispute.shortTitle} in ${state.name} — Your Rights & How to Fight`,
     description: `Learn about ${dispute.title.toLowerCase()} rights in ${state.name}. Small claims limit: $${state.smallClaimsLimit.toLocaleString()}. Know the statutes, deadlines, and how to send a demand letter.`,
+    // SEO §5 anti-thin gate: within a state, every dispute variant shares the same
+    // statute/court/fee/limit/rights data and differs only by the dispute noun + (for 32 of 38
+    // disputes) an identical generic checklist. The real per-state data already lives in the
+    // indexed /demand-letter/[state] and /guides/[state] pages, and the per-dispute data in
+    // /disputes/[slug] — so this state×dispute grid is a near-duplicate recombination (same
+    // standard that noindexed /local/[slug]). Held as noindex,follow until each page carries a
+    // genuine per-(state,dispute) datapoint under an owner-approved cluster (see SEO-CLUSTER-PLAN.md,
+    // §9). follow:true keeps crawl + link equity flowing to the indexable hubs.
+    robots: { index: false, follow: true },
   };
 }
 

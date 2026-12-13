@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-dispute-engine": {
+      "command": "npx",
+      "args": ["-y", "@crimson-bench/ade-mcp"],
+      "env": {
+        "ADE_API_KEY": "${ADE_API_KEY}",
+        "ADE_API_BASE": "https://www.aidisputeengine.com"
+      }
+    }
+  }
+}
