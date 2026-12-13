@@ -4,11 +4,12 @@ import { FileText } from "lucide-react";
 import { requireUser } from "@crimson-bench/core/auth";
 import { query, hasDb } from "@/lib/db";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
+import { clerkConfigured as isClerkConfigured } from "@/lib/clerk-config";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Document vault" };
 
-const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const clerkConfigured = isClerkConfigured();
 
 interface Doc {
   id: string;
