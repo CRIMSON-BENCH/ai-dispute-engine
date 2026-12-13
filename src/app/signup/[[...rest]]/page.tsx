@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SignUp } from "@clerk/nextjs";
 import { LegalConsent } from "@crimson-bench/core/legal";
 import { SITE } from "@/lib/site";
+import { clerkConfigured as isClerkConfigured } from "@/lib/clerk-config";
 
 // Clerk is the only auth. force-dynamic so the build never prerenders Clerk without keys.
 export const dynamic = "force-dynamic";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: "Create a free account to preview your first demand letter. No card required.",
 };
 
-const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const clerkConfigured = isClerkConfigured();
 
 export default function SignUpPage() {
   return (

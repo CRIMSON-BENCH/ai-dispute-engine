@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SignIn } from "@clerk/nextjs";
+import { clerkConfigured as isClerkConfigured } from "@/lib/clerk-config";
 
 export const dynamic = "force-dynamic";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   description: "Sign in to manage your disputes, letters, and document vault.",
 };
 
-const clerkConfigured = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+const clerkConfigured = isClerkConfigured();
 
 export default function SignInPage() {
   return (

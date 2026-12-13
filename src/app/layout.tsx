@@ -9,6 +9,7 @@ import { StickyBar } from "@/components/StickyBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE, NAV_LINKS, NAV_CTA, FOOTER_COLUMNS, FOOTER_LEGAL } from "@/lib/site";
 import { UPL_FOOTER } from "@/lib/legal";
+import { clerkConfigured } from "@/lib/clerk-config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -45,7 +46,7 @@ const appLd = webApplicationLd({
 });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+  const hasClerk = clerkConfigured();
 
   const tree = (
     <html lang="en" suppressHydrationWarning>
