@@ -27,7 +27,7 @@ ship a web update and every installed app updates with it (no store resubmission
 
 ## Store submission
 
-- **iOS:** set the bundle id to `com.crimsonbench.aidisputeengine`, add signing in Xcode, archive, upload to App Store Connect.
+- **iOS:** the bundle id is `com.aidisputeengine.app` (matches the existing App Store Connect record 6802127587); add signing in Xcode, archive, upload to App Store Connect.
 - **Android:** set `applicationId`, generate a signed AAB in Android Studio, upload to Play Console.
 
 ## Desktop (.dmg / .exe)

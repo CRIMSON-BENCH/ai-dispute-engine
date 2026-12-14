@@ -9,7 +9,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // surface — App Store Guideline 3.1.1) while the Android build keeps full in-app commerce.
 // See src/app/layout.tsx + src/app/globals.css.
 const config: CapacitorConfig = {
-  appId: "com.crimsonbench.aidisputeengine",
+  appId: "com.aidisputeengine.app",
   appName: "AI Dispute Engine",
   webDir: "www",
   server: {
