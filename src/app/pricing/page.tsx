@@ -5,6 +5,7 @@ import { ShieldCheck } from "lucide-react";
 import { TIERS } from "@/lib/pricing";
 import { CATALOG_STATS, WEDGE } from "@/lib/catalog";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
+import { MobileTokenStoreDispute } from "@/components/MobileTokenStoreDispute";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -28,14 +29,12 @@ export default function PricingPage() {
           </p>
         </div>
 
-        {/* Free-companion notice (shown only inside the iOS app — purchases live on the web). */}
-        <div className="only-in-app mx-auto mt-10 max-w-xl rounded-2xl border border-brand-200 bg-brand-50 p-6 text-center dark:border-brand-800 dark:bg-brand-950/40">
-          <h2 className="text-lg font-semibold">Plans are managed on the web</h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            This app is a free companion. Choose or change a plan at aidisputeengine.com — your
-            plan and tokens work here automatically.
-          </p>
-        </div>
+        {/* Capacitor iOS: real in-app token & subscription purchases (StoreKit 2 → shared
+            wallet, same ledger as Stripe). Rendered OUTSIDE the data-hide-in-app gate so it
+            shows inside the iOS shell. On web + Android it renders its fallback (the
+            .only-in-app notice, CSS-hidden off iOS), so those platforms keep the <PriceCard>
+            Stripe flow below, unchanged. */}
+        <MobileTokenStoreDispute />
 
         <div data-hide-in-app className="contents">
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
