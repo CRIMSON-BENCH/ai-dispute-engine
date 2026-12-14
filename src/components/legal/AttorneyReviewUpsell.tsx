@@ -23,6 +23,7 @@ export function AttorneyReviewUpsell({ matter, className = "" }: { matter?: stri
           <div className="mt-3 flex flex-wrap gap-3">
             <Link
               href="/tools/attorney-review"
+              data-hide-in-app
               className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Add attorney review

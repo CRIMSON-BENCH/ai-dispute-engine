@@ -327,7 +327,7 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
                   </button>
                 </div>
                 {notice && notice.kind !== "missing" && (
-                  <div className="mt-3 text-sm">
+                  <div className="mt-3 text-sm" data-hide-in-app={notice.kind === "upsell" ? "" : undefined}>
                     <span className="text-slate-700 dark:text-slate-300">{notice.msg}</span>
                     {notice.href && (
                       <Link href={notice.href} className="ml-2 font-semibold text-brand-700 underline dark:text-brand-400">

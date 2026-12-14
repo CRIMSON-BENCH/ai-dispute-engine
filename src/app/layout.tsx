@@ -51,6 +51,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const tree = (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+        {/* iOS App detection: the Capacitor iOS WebView appends "AIDisputeiOS" to its
+            user-agent (capacitor.config.ts). Setting data-app="ios" before paint lets
+            globals.css hide all purchase/pricing UI, so the iOS build is a free companion
+            with no in-app purchases (App Store Guideline 3.1.1). Android keeps full commerce. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(/AIDisputeiOS/.test(navigator.userAgent)){document.documentElement.setAttribute('data-app','ios')}}catch(e){}",
+          }}
+        />
         {/* No-flash dark-mode init: respects saved choice, falls back to system. */}
         <script
           dangerouslySetInnerHTML={{

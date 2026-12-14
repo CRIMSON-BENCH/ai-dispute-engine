@@ -63,7 +63,7 @@ export function BuyButton({
 
   if (!confirming) {
     return (
-      <div>
+      <div data-hide-in-app>
         <button onClick={() => setConfirming(true)} className={btnClass}>
           {label}
         </button>
@@ -72,7 +72,7 @@ export function BuyButton({
   }
 
   return (
-    <div>
+    <div data-hide-in-app>
       <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-left dark:border-slate-700">
         <input
           type="checkbox"

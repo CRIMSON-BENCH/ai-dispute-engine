@@ -5,3 +5,24 @@
   --color-teal-650: #0d9488;
   --font-display: system-ui, -apple-system, sans-serif;
 }
+
+/* ------------------------------------------------------------------ */
+/* iOS App "free companion" mode (App Store Guideline 3.1.1)          */
+/* The Capacitor iOS WebView appends "AIDisputeiOS" to its user-agent  */
+/* (capacitor.config.ts); layout.tsx sets data-app="ios" on <html>     */
+/* before paint. In that mode we hide every purchase / pricing /       */
+/* checkout / token-buy surface so the iOS build sells nothing in-app. */
+/* Normal web and the Android app (AIDisputeAndroid) are unaffected and */
+/* keep full in-app commerce.                                          */
+/* ------------------------------------------------------------------ */
+html[data-app="ios"] [data-hide-in-app] { display: none !important; }
+/* Catch every link to the pricing / checkout pages anywhere (nav, footer, inline). */
+html[data-app="ios"] a[href="/pricing"],
+html[data-app="ios"] a[href^="/pricing?"],
+html[data-app="ios"] a[href^="/pricing#"],
+html[data-app="ios"] a[href="/checkout"],
+html[data-app="ios"] a[href^="/checkout?"],
+html[data-app="ios"] a[href^="/checkout/"] { display: none !important; }
+/* Content shown ONLY inside the iOS app (e.g. the free-companion notice). */
+.only-in-app { display: none; }
+html[data-app="ios"] .only-in-app { display: block; }
