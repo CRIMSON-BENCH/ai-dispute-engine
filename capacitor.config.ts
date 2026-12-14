@@ -26,7 +26,9 @@ const config: CapacitorConfig = {
   },
   backgroundColor: "#0d9488",
   ios: {
-    contentInset: "always",
+    // Overlay model: the WebView extends under the status bar / Dynamic Island and the web
+    // owns the insets via env(safe-area-inset-*) (globals.css) + viewport-fit=cover (layout).
+    contentInset: "never",
     // Free-companion marker (Guideline 3.1.1): the site hides all purchase UI when it sees this.
     appendUserAgent: "AIDisputeiOS",
   },
@@ -34,6 +36,16 @@ const config: CapacitorConfig = {
     backgroundColor: "#0d9488",
     // Android keeps full in-app commerce; the marker is for parity + analytics.
     appendUserAgent: "AIDisputeAndroid",
+  },
+  plugins: {
+    // Status bar overlays the WebView (transparent bg, dark content icons over the light
+    // header). Paired with contentInset "never", the sticky header pads itself with
+    // env(safe-area-inset-top) so it never rides under the status bar / Dynamic Island.
+    StatusBar: {
+      overlaysWebView: true,
+      style: "DARK",
+      backgroundColor: "#00000000",
+    },
   },
 };
 

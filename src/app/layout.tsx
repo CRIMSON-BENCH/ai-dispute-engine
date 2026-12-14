@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Analytics } from "@vercel/analytics/next";
@@ -27,6 +27,14 @@ export const metadata: Metadata = {
     url: SITE.url,
     type: "website",
   },
+};
+
+// viewport-fit=cover lets the WebView draw into the safe-area regions; the layout then
+// pads the sticky header / fixed elements with env(safe-area-inset-*) (globals.css).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const navLinks = NAV_LINKS.map((l) => ({ label: l.label, href: l.href }));
@@ -83,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
-        <main id="main" className="min-h-screen">
+        <main id="main" className="min-h-[100dvh]">
           {children}
         </main>
         <CbFooter

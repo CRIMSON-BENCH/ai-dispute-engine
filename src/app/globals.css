@@ -26,3 +26,20 @@ html[data-app="ios"] a[href^="/checkout/"] { display: none !important; }
 /* Content shown ONLY inside the iOS app (e.g. the free-companion notice). */
 .only-in-app { display: none; }
 html[data-app="ios"] .only-in-app { display: block; }
+
+/* ------------------------------------------------------------------ */
+/* iOS safe-area insets (Dynamic Island / notch / home indicator).     */
+/* capacitor.config.ts uses the StatusBar overlay model (contentInset   */
+/* "never") + viewport-fit=cover (layout viewport export), so the web    */
+/* owns the insets. The sticky header (cb-core <header class="sticky">)  */
+/* pads its top by the status-bar inset; <main> takes the L/R insets.    */
+/* Fixed/floating elements add bottom clearance in their components.     */
+/* On normal web/desktop env(safe-area-inset-*) is 0 — no-op there.      */
+/* ------------------------------------------------------------------ */
+header.sticky {
+  padding-top: env(safe-area-inset-top);
+}
+main {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
