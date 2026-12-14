@@ -57,7 +57,7 @@ export function CertifiedMailPanel({ letter, title }: { letter: string; title: s
 
   if (status.kind === "sent") {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-5 dark:border-green-900 dark:bg-green-950/30">
+      <div data-hide-in-app className="rounded-2xl border border-green-200 bg-green-50 p-5 dark:border-green-900 dark:bg-green-950/30">
         <div className="flex items-center gap-2 text-sm font-semibold text-green-800 dark:text-green-300">
           <CheckCircle2 className="h-5 w-5" aria-hidden />
           Your letter is on its way — certified mail
@@ -71,7 +71,7 @@ export function CertifiedMailPanel({ letter, title }: { letter: string; title: s
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+    <div data-hide-in-app className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
       <button
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center gap-3 text-left"

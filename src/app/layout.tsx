@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Analytics } from "@vercel/analytics/next";
@@ -29,6 +29,14 @@ export const metadata: Metadata = {
   },
 };
 
+// viewport-fit=cover lets the WebView draw into the safe-area regions; the layout then
+// pads the sticky header / fixed elements with env(safe-area-inset-*) (globals.css).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 const navLinks = NAV_LINKS.map((l) => ({ label: l.label, href: l.href }));
 const navCta = { label: NAV_CTA.label, href: NAV_CTA.href };
 const footerColumns = FOOTER_COLUMNS.map((c) => ({
@@ -51,6 +59,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const tree = (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+        {/* iOS App detection: the Capacitor iOS WebView appends "AIDisputeiOS" to its
+            user-agent (capacitor.config.ts). Setting data-app="ios" before paint lets
+            globals.css hide all purchase/pricing UI, so the iOS build is a free companion
+            with no in-app purchases (App Store Guideline 3.1.1). Android keeps full commerce. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(/AIDisputeiOS/.test(navigator.userAgent)){document.documentElement.setAttribute('data-app','ios')}}catch(e){}",
+          }}
+        />
         {/* No-flash dark-mode init: respects saved choice, falls back to system. */}
         <script
           dangerouslySetInnerHTML={{
@@ -73,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
-        <main id="main" className="min-h-screen">
+        <main id="main" className="min-h-[100dvh]">
           {children}
         </main>
         <CbFooter

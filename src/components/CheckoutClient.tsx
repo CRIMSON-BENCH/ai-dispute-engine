@@ -42,7 +42,8 @@ export function CheckoutClient() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
+    <>
+    <div data-hide-in-app className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
       {state === "consent" && (
         <div className="w-full text-left">
           <h1 className="text-xl font-semibold">Before you continue</h1>
@@ -127,5 +128,15 @@ export function CheckoutClient() {
         </>
       )}
     </div>
+    {/* iOS free-companion fallback: purchases live on the web (Guideline 3.1.1). */}
+    <div className="only-in-app mx-auto max-w-md px-4 py-16 text-center">
+      <h1 className="text-xl font-semibold">Manage your plan on the web</h1>
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        Purchases aren&apos;t available in the app. Visit{" "}
+        <span className="font-medium">aidisputeengine.com</span> to choose a plan — your
+        existing plan and tokens work here automatically.
+      </p>
+    </div>
+    </>
   );
 }

@@ -13,6 +13,9 @@ package-lock.json
 /ios/App/Pods
 /ios/App/build
 /ios/DerivedData
+# SPM-resolved dependency state (regenerated on build; Capacitor uses local node_modules paths)
+/ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm
+/ios/App/.swiftpm
 /android/.gradle
 /android/build
 /android/app/build
