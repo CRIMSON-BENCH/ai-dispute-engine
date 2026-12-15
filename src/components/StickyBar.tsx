@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { cbHaptic } from "@crimson-bench/core/mobile-ui";
 
 export function StickyBar() {
   return (
@@ -8,6 +9,7 @@ export function StickyBar() {
       <div className="mx-auto flex max-w-lg flex-col items-center gap-1">
         <Link
           href="/disputes"
+          onClick={() => cbHaptic("light")}
           className="w-full rounded-lg bg-teal-600 px-6 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
         >
           Start your free letter &rarr;

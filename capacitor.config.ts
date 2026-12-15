@@ -46,6 +46,15 @@ const config: CapacitorConfig = {
       style: "DARK",
       backgroundColor: "#00000000",
     },
+    // Keep the native splash up until <MobileSplashGate> hides it after first paint (no white flash).
+    SplashScreen: {
+      launchAutoHide: false,
+      backgroundColor: "#0d9488",
+    },
+    // Show the system banner while foregrounded; usePush's onReceived still fires for in-app UI.
+    PushNotifications: {
+      presentationOptions: ["badge", "sound", "alert"],
+    },
   },
 };
 

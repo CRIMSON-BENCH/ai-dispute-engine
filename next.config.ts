@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
       { source: "/sign-up/:path*", destination: "/signup", permanent: false },
     ];
   },
+  // Universal Links: Apple requires the AASA (served from public/.well-known/) as application/json.
+  async headers() {
+    return [
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -7,6 +7,8 @@ import { CbNav, CbFooter } from "@crimson-bench/core/branding";
 import { organizationLd, webApplicationLd, jsonLdString } from "@crimson-bench/core/seo";
 import { StickyBar } from "@/components/StickyBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { MobileAppShell } from "@/components/MobileAppShell";
+import { PushBootstrap } from "@/components/PushBootstrap";
 import { SITE, NAV_LINKS, NAV_CTA, FOOTER_COLUMNS, FOOTER_LEGAL } from "@/lib/site";
 import { UPL_FOOTER } from "@/lib/legal";
 import { clerkConfigured } from "@/lib/clerk-config";
@@ -90,18 +92,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
-        <main id="main" className="min-h-[100dvh]">
-          {children}
-        </main>
-        <CbFooter
-          appName={SITE.appName}
-          columns={footerColumns}
-          legal={footerLegal}
-          disclaimer={UPL_FOOTER}
-        />
-        <StickyBar />
-        <ThemeToggle />
+        {/* Native-polish shell (Column 2) + push/deep-links (Column 3). All inert on web. */}
+        <MobileAppShell>
+          <CbNav appName={SITE.appName} homeHref="/" links={navLinks} cta={navCta} />
+          <main id="main" className="min-h-[100dvh]">
+            {children}
+          </main>
+          <CbFooter
+            appName={SITE.appName}
+            columns={footerColumns}
+            legal={footerLegal}
+            disclaimer={UPL_FOOTER}
+          />
+          <StickyBar />
+          <ThemeToggle />
+          {/* Push + deep links need Clerk's getToken — mount only when Clerk is configured. */}
+          {hasClerk && <PushBootstrap />}
+        </MobileAppShell>
         <Analytics />
         <SpeedInsights />
       </body>

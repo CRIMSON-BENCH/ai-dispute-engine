@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { cbHaptic } from "@crimson-bench/core/mobile-ui";
 
 /** Floating dark/light toggle. The no-flash init script lives in the root layout. */
 export function ThemeToggle() {
@@ -12,6 +13,7 @@ export function ThemeToggle() {
   }, []);
 
   const toggle = () => {
+    cbHaptic("selection");
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
     try {
