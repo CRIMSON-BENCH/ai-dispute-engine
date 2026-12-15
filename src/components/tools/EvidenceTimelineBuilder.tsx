@@ -90,7 +90,9 @@ export function EvidenceTimelineBuilder() {
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800";
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
+    // data-ios-keep: the user's evidence/timeline (dispute dollar amounts, damages) must not be
+    // hidden by the iOS free-companion price scrubber.
+    <div data-ios-keep className="grid gap-8 lg:grid-cols-2">
       {/* Builder */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
         <h2 className="text-lg font-semibold">Add your evidence</h2>

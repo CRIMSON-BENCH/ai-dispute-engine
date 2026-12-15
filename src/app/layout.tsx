@@ -71,6 +71,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "try{if(/AIDisputeiOS/.test(navigator.userAgent)){document.documentElement.setAttribute('data-app','ios')}}catch(e){}",
           }}
         />
+        {/* iOS free-companion price scrubber (App Store Guideline 3.1.1): inside the iOS app the
+            site must show NO product pricing / purchase for digital goods. CSS ([data-hide-in-app])
+            removes the structural commerce UI with no flash; this is the net that also hides any
+            stray product-price TEXT (home, tool pages, catalog, comparisons). It only touches the
+            element that directly holds a price, and it SKIPS [data-ios-keep] — the user's generated
+            letters, dispute amounts, and the compliant in-app (StoreKit) store — so real dispute
+            content is never hidden. No-op on web + Android. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(!/AIDisputeiOS/.test(navigator.userAgent))return;var RX=/\\$\\s?\\d|\\b\\d[\\d,.]*\\s*\\/\\s*(?:mo|month|yr|year)s?\\b/i;function dt(el){var s="";for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3)s+=n.nodeValue;}return s;}function scrub(){if(!document.body)return;var els=document.body.querySelectorAll("*:not(script):not(style)");for(var i=0;i<els.length;i++){var el=els[i];if(el.__iosPx)continue;if(el.closest&&el.closest("[data-ios-keep]")){el.__iosPx=1;continue;}if(RX.test(dt(el))){el.style.setProperty("display","none","important");el.__iosPx=1;}}}var p=false;function s(){if(p)return;p=true;(window.requestAnimationFrame||window.setTimeout)(function(){p=false;scrub();},0);}function start(){scrub();try{new MutationObserver(s).observe(document.body,{childList:true,subtree:true});}catch(e){}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start);}else{start();}}catch(e){}})();`,
+          }}
+        />
         {/* No-flash dark-mode init: respects saved choice, falls back to system. */}
         <script
           dangerouslySetInnerHTML={{
