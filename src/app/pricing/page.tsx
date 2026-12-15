@@ -17,7 +17,7 @@ export default function PricingPage() {
   return (
     <Section className="bg-white dark:bg-slate-950">
       <Container className="py-16 sm:py-24">
-        <div className="text-center">
+        <div data-hide-in-app className="text-center">
           <p className="text-sm font-semibold text-brand-600 dark:text-brand-400">
             Plans for every dispute
           </p>

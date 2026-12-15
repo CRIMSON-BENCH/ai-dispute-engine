@@ -16,7 +16,9 @@ export function TestimonialCard({
   disputeType,
 }: TestimonialCardProps) {
   return (
-    <div className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
+    // data-hide-in-app: testimonials quote dispute-result dollar amounts ("got $1,850 back"); the
+    // iOS price scrubber would otherwise gut each card, so hide the whole card cleanly (no $ shown).
+    <div data-hide-in-app className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700 dark:bg-slate-900">
       {/* Star rating */}
       <div className="flex gap-0.5">
         {Array.from({ length: 5 }).map((_, i) => (

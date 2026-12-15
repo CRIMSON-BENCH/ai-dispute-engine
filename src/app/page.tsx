@@ -59,7 +59,7 @@ export default function HomePage() {
               <p className="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
                 Tell our AI what happened — in plain English. Get a professional
                 demand letter that cites the right statutes for your state.
-                Ready in minutes. Your first letter is free; full letters from $12.99.
+                Ready in minutes. Your first letter is free<span data-hide-in-app>; full letters from $12.99</span>.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
@@ -87,7 +87,7 @@ export default function HomePage() {
                   <svg className="h-4 w-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                   State-specific statutes
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span data-hide-in-app className="flex items-center gap-1.5">
                   <svg className="h-4 w-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                   Plans from $9.99/mo
                 </span>
@@ -134,8 +134,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Price comparison banner */}
-      <section className="border-b border-slate-200 bg-teal-50 dark:border-slate-800 dark:bg-teal-950/30">
+      {/* Price comparison banner — hidden in the iOS app (App Store Guideline 3.1.1) */}
+      <section data-hide-in-app className="border-b border-slate-200 bg-teal-50 dark:border-slate-800 dark:bg-teal-950/30">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
             <span className="font-semibold text-slate-700 dark:text-slate-300">How we compare:</span>

@@ -29,14 +29,18 @@ function CompanionNotice() {
  */
 function MobileTokenStoreInner({ className }: { className?: string }) {
   const { getToken } = useAuth();
+  // data-ios-keep: the in-app StoreKit store shows Apple IAP prices (compliant with Guideline
+  // 3.1.1), so the iOS free-companion price scrubber must not hide them.
   return (
-    <MobileTokenStore
-      appId="dis"
-      getToken={getToken}
-      fallback={<CompanionNotice />}
-      onCredited={() => location.reload()}
-      className={className}
-    />
+    <div data-ios-keep>
+      <MobileTokenStore
+        appId="dis"
+        getToken={getToken}
+        fallback={<CompanionNotice />}
+        onCredited={() => location.reload()}
+        className={className}
+      />
+    </div>
   );
 }
 
