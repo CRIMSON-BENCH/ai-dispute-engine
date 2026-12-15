@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "JU96628V6R.com.aidisputeengine.app",
+        "appIDs": ["JU96628V6R.com.aidisputeengine.app"],
+        "components": [{ "/": "*" }],
+        "paths": ["*"]
+      }
+    ]
+  }
+}

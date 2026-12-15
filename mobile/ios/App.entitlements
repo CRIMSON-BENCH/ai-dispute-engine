@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CODE_SIGN_ENTITLEMENTS for the AI Dispute Engine iOS app (Columns 3). Copy into
+     ios/App/App/App.entitlements at archive time and point the App target's
+     CODE_SIGN_ENTITLEMENTS build setting at it (see mobile/ios/PUSH-DEEPLINK-SETUP.md).
+     aps-environment is "development" here; Xcode's Push Notifications capability manages the
+     production value for App Store / TestFlight archives. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:aidisputeengine.com</string>
+		<string>applinks:www.aidisputeengine.com</string>
+	</array>
+</dict>
+</plist>
