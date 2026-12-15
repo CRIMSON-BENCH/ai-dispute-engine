@@ -6,6 +6,7 @@ import { TIERS } from "@/lib/pricing";
 import { CATALOG_STATS, WEDGE } from "@/lib/catalog";
 import { UplDisclaimer } from "@/components/legal/UplDisclaimer";
 import { MobileTokenStoreDispute } from "@/components/MobileTokenStoreDispute";
+import { clerkConfigured } from "@/lib/clerk-config";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -33,8 +34,22 @@ export default function PricingPage() {
             wallet, same ledger as Stripe). Rendered OUTSIDE the data-hide-in-app gate so it
             shows inside the iOS shell. On web + Android it renders its fallback (the
             .only-in-app notice, CSS-hidden off iOS), so those platforms keep the <PriceCard>
-            Stripe flow below, unchanged. */}
-        <MobileTokenStoreDispute />
+            Stripe flow below, unchanged.
+            Gated by clerkConfigured(): the widget calls useAuth, which THROWS without a
+            <ClerkProvider> (the layout only mounts one when Clerk is configured). Until auth is
+            configured we render the companion notice directly — no useAuth — so /pricing never
+            crashes. Matches the layout's ClerkProvider gating. */}
+        {clerkConfigured() ? (
+          <MobileTokenStoreDispute />
+        ) : (
+          <div className="only-in-app mx-auto mt-10 max-w-xl rounded-2xl border border-brand-200 bg-brand-50 p-6 text-center dark:border-brand-800 dark:bg-brand-950/40">
+            <h2 className="text-lg font-semibold">Plans are managed on the web</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              This app is a free companion. Choose or change a plan at aidisputeengine.com —
+              your plan and tokens work here automatically.
+            </p>
+          </div>
+        )}
 
         <div data-hide-in-app className="contents">
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
