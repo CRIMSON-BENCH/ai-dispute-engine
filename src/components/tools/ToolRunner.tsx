@@ -133,9 +133,9 @@ export function ToolRunner({ ui }: { ui: ToolUi }) {
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800";
 
   return (
-    {/* data-ios-keep: the user's generated letter / analysis contains dispute dollar amounts
-        ("$500 deposit", etc.) — the iOS free-companion price scrubber must NOT hide those. The
-        out-of-tokens upsell inside still hides on iOS via its own data-hide-in-app class. */}
+    // data-ios-keep: the user's generated letter / analysis contains dispute dollar amounts
+    // ("$500 deposit", etc.) — the iOS free-companion price scrubber must NOT hide those. The
+    // out-of-tokens upsell inside still hides on iOS via its own data-hide-in-app class.
     <div data-ios-keep className="grid gap-8 lg:grid-cols-2">
       {/* ── Form ── */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
