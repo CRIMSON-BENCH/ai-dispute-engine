@@ -81,6 +81,14 @@ export default async function DisputePage({
           </div>
         </div>
 
+        {/* UPL notice */}
+        <div className="mb-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/60">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            <strong className="font-semibold text-slate-800 dark:text-slate-200">Document preparation service —</strong>{" "}
+            AI Dispute Engine is not a law firm. Generated documents are for self-help use. No attorney-client relationship is created by using this service.
+          </p>
+        </div>
+
         {/* Form + Preview side by side */}
         <DisputeFormClient dispute={dispute} />
 
