@@ -21,18 +21,18 @@ const TESTIMONIALS = DISPUTES.filter((d) => d.testimonial).slice(0, 4);
 const STEPS = [
   {
     number: "1",
-    title: "Pick your fight",
-    description: "Choose from 38 dispute types covering landlords, credit bureaus, insurers, employers, HOAs, and more.",
+    title: "Describe it once",
+    description: "Tell us what happened, who it's with, your state, the amount, and your evidence. About 3 minutes, in plain English.",
   },
   {
     number: "2",
-    title: "Answer a few questions",
-    description: "A short guided form — about 3 minutes. We ask who, what, and what you want. You write in plain English.",
+    title: "See your free snapshot",
+    description: "Instantly: how many verified statutes apply, your small-claims venue, your deadline, and a free template letter — no account, no paid AI.",
   },
   {
     number: "3",
-    title: "Get your letter",
-    description: "Our AI generates a professional demand letter citing the right statutes for your state — with a verified citation report. Download a court-ready PDF packet and send.",
+    title: "Draft, send, and escalate",
+    description: "Generate a verified-citation demand letter, download a court-ready PDF packet, track your deadline, and line up your next move — all in one place.",
   },
 ];
 
@@ -63,19 +63,19 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/disputes"
+                  href="/resolve"
                   className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-teal-500"
                 >
-                  Start your free letter
+                  Resolve my dispute
                   <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </Link>
                 <Link
-                  href="/pricing"
+                  href="/disputes"
                   className="inline-flex items-center justify-center rounded-lg border border-slate-600 px-6 py-3.5 text-base font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
                 >
-                  See pricing
+                  Browse 38 types
                 </Link>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
@@ -115,10 +115,10 @@ export default function HomePage() {
                 </p>
               </div>
               <Link
-                href="/disputes"
+                href="/resolve"
                 className="flex w-full items-center justify-center rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-500"
               >
-                Find my dispute type
+                Start the guided flow
                 <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
@@ -492,10 +492,10 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              href="/disputes"
+              href="/resolve"
               className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-8 py-4 text-base font-semibold text-white transition hover:bg-teal-500"
             >
-              Start your free letter
+              Resolve my dispute
               <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
