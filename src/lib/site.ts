@@ -13,21 +13,22 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: "Resolve", href: "/resolve" },
   { label: "Disputes", href: "/disputes" },
   { label: "Tools", href: "/tools" },
   { label: "Respond", href: "/respond-to-demand-letter" },
-  { label: "Catalog", href: "/catalog" },
   { label: "Verified", href: "/verified" },
   { label: "Guides", href: "/guides" },
   { label: "Pricing", href: "/pricing" },
 ] as const;
 
-export const NAV_CTA = { label: "Start free", href: "/signup" } as const;
+export const NAV_CTA = { label: "Resolve a dispute", href: "/resolve" } as const;
 
 export const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
+      { label: "Resolve a dispute", href: "/resolve" },
       { label: "All disputes", href: "/disputes" },
       { label: "Catalog", href: "/catalog" },
       { label: "Done-for-you", href: "/done-for-you" },
