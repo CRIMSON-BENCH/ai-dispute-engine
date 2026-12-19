@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CbNav, CbFooter } from "@crimson-bench/core/branding";
 import { organizationLd, webApplicationLd, jsonLdString } from "@crimson-bench/core/seo";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { StickyBar } from "@/components/StickyBar";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MobileAppShell } from "@/components/MobileAppShell";
@@ -29,6 +30,12 @@ export const metadata: Metadata = {
     url: SITE.url,
     type: "website",
   },
+  // Self-referencing canonical per page ("./" resolves to the current path under metadataBase).
+  alternates: { canonical: "./" },
+  // Google Search Console verification — set NEXT_PUBLIC_GSC_VERIFICATION in Vercel to the token.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 };
 
 // viewport-fit=cover lets the WebView draw into the safe-area regions; the layout then
@@ -123,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </MobileAppShell>
         <Analytics />
         <SpeedInsights />
+        <GoogleAnalytics />
       </body>
     </html>
   );

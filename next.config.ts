@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
   // cb-core's CbNav links to Clerk's default /sign-in · /sign-up; this app uses /login · /signup.
   async redirects() {
     return [
+      // Consolidate the apex host onto www (both currently serve 200 → duplicate-host risk).
+      // www is the canonical host used by metadataBase, the sitemap and robots.txt.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "aidisputeengine.com" }],
+        destination: "https://www.aidisputeengine.com/:path*",
+        permanent: true,
+      },
       { source: "/sign-in", destination: "/login", permanent: false },
       { source: "/sign-in/:path*", destination: "/login", permanent: false },
       { source: "/sign-up", destination: "/signup", permanent: false },
